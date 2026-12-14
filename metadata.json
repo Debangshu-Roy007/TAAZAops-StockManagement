@@ -1,0 +1,6 @@
+{
+  "name": "TaazaOps",
+  "description": "Smarter Stock. Fresher Business. AI-powered smart business, inventory, FEFO expiry, combo offer, and demand forecasting platform for shops and supermarkets.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
