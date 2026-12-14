@@ -211,23 +211,23 @@ export const CombosView: React.FC<CombosViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-            Smart Combo Offers & Purchase Pattern Analysis
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+            Smart Combo Offers &amp; Purchase Pattern Analysis
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-500">
             Combine co-occurrence basket mining with velocity and expiry tracking while protecting gross margins.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 p-1 bg-emerald-950/5 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200/70">
             <button
               type="button"
               onClick={() => setTab('combos')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 tab === 'combos'
-                  ? 'bg-white text-[#14532D] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111C16]'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Combo Offers ({snapshot.combos.length})
@@ -237,8 +237,8 @@ export const CombosView: React.FC<CombosViewProps> = ({
               onClick={() => setTab('patterns')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 tab === 'patterns'
-                  ? 'bg-white text-[#14532D] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111C16]'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Purchase Patterns ({purchasePatterns.length})
@@ -248,8 +248,8 @@ export const CombosView: React.FC<CombosViewProps> = ({
               onClick={() => setTab('velocity')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 tab === 'velocity'
-                  ? 'bg-white text-[#14532D] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111C16]'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Slow-Moving Analysis
@@ -259,7 +259,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
             type="button"
             onClick={handleGenerate}
             disabled={generating}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors shadow-xs whitespace-nowrap disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {generating ? 'Analyzing...' : 'Generate Combo Suggestions'}
@@ -268,13 +268,13 @@ export const CombosView: React.FC<CombosViewProps> = ({
       </div>
 
       {actionError && (
-        <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800">
           {actionError}
         </div>
       )}
 
       {infoMsg && (
-        <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-900">
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-900">
           {infoMsg}
         </div>
       )}
@@ -283,7 +283,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
         <div className="space-y-4">
           <p className="text-xs text-slate-500">
             Profitability rule: minimum acceptable gross margin is{' '}
-            <span className="font-mono-num font-semibold text-[#111C16]">{minMargin}%</span>.
+            <span className="font-mono-num font-semibold text-slate-900">{minMargin}%</span>.
             All combo projections are estimates, not guaranteed sales, and require manual approval.
           </p>
 
@@ -293,14 +293,14 @@ export const CombosView: React.FC<CombosViewProps> = ({
               return (
                 <div
                   key={combo.id}
-                  className="bg-white border border-emerald-950/10 rounded-xl p-5 flex flex-col justify-between gap-4"
+                  className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-slate-300 transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span
-                        className={`font-semibold uppercase ${
+                        className={`font-semibold uppercase tracking-wide text-[11px] ${
                           combo.status === 'approved'
-                            ? 'text-emerald-800'
+                            ? 'text-emerald-700'
                             : combo.status === 'rejected'
                               ? 'text-slate-400'
                               : 'text-amber-700'
@@ -319,7 +319,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                       )}
                     </div>
 
-                    <h2 className="font-display text-base font-bold text-[#111C16]">
+                    <h2 className="font-display text-base font-bold text-slate-900">
                       {combo.name}
                     </h2>
                     <p className="text-xs font-medium text-slate-700">{combo.itemsSummary}</p>
@@ -327,10 +327,10 @@ export const CombosView: React.FC<CombosViewProps> = ({
                   </div>
 
                   <div className="space-y-3">
-                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-emerald-950/10 text-xs font-mono-num">
+                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/80 text-xs font-mono-num">
                       <div>
                         <span className="text-slate-500 block">Original / Combo</span>
-                        <span className="font-bold text-[#111C16]">
+                        <span className="font-bold text-slate-900">
                           {currency}{combo.comboPrice}
                         </span>{' '}
                         <span className="line-through text-slate-400">
@@ -344,7 +344,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                           {currency}{combo.combinedCost}
                         </span>{' '}
                         <span className="text-slate-400">/</span>{' '}
-                        <span className="font-bold text-[#14532D]">
+                        <span className="font-bold text-[#064E3B]">
                           {currency}{combo.estimatedProfit}
                         </span>
                       </div>
@@ -352,23 +352,23 @@ export const CombosView: React.FC<CombosViewProps> = ({
                         <span className="text-slate-500 block">Est. Gross Margin</span>
                         <span
                           className={`font-bold ${
-                            belowMin ? 'text-red-700' : 'text-emerald-800'
+                            belowMin ? 'text-rose-700' : 'text-emerald-700'
                           }`}
                         >
                           {combo.estimatedMarginPct}%
                         </span>
                         {belowMin && (
-                          <span className="block text-red-600">Below {minMargin}% rule</span>
+                          <span className="block text-rose-600">Below {minMargin}% rule</span>
                         )}
                       </div>
                     </div>
 
                     {/* Visual Gross Margin vs Rule Strip */}
                     <div className="space-y-1">
-                      <div className="h-1.5 w-full rounded-full bg-emerald-950/10 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            belowMin ? 'bg-red-500' : 'bg-[#16A34A]'
+                            belowMin ? 'bg-rose-500' : 'bg-[#059669]'
                           }`}
                           style={{ width: `${Math.min(100, Math.max(4, combo.estimatedMarginPct * 2))}%` }}
                         />
@@ -379,22 +379,22 @@ export const CombosView: React.FC<CombosViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-emerald-950/10">
+                    <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-200/80">
                       <button
                         type="button"
                         disabled={savingComboId === combo.id}
                         onClick={() => openEditor(combo)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg hover:bg-slate-50 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors"
                       >
                         <Pencil className="w-3 h-3" />
-                        Edit Price & Dates
+                        Edit Price &amp; Dates
                       </button>
                       {combo.status !== 'rejected' && (
                         <button
                           type="button"
                           disabled={savingComboId === combo.id}
                           onClick={() => void handleRejectCombo(combo)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-red-700 border border-red-200 rounded-lg hover:bg-red-50 disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-rose-700 border border-rose-200 rounded-lg hover:bg-rose-50 disabled:opacity-50 transition-colors"
                         >
                           <X className="w-3 h-3" />
                           Reject
@@ -405,7 +405,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                           type="button"
                           disabled={savingComboId === combo.id}
                           onClick={() => void handleApproveCombo(combo)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] disabled:opacity-50 transition-colors"
                         >
                           <Check className="w-3 h-3" />
                           {savingComboId === combo.id ? 'Saving...' : 'Approve & Save Offer'}
@@ -420,18 +420,18 @@ export const CombosView: React.FC<CombosViewProps> = ({
         </div>
       ) : tab === 'patterns' ? (
         <div className="space-y-4">
-          <div className="bg-white border border-emerald-950/10 rounded-xl p-4 text-xs text-slate-600">
-            <strong className="text-[#111C16]">Transparent Basket Co-Occurrence Algorithm:</strong>{' '}
+          <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-4 text-xs text-slate-600">
+            <strong className="text-slate-900">Transparent Basket Co-Occurrence Algorithm:</strong>{' '}
             Scans recorded customer invoices for pairs bought together at least 2 times.{' '}
             <span className="font-mono-num">Support</span> = % of all invoices containing both items;{' '}
             <span className="font-mono-num">Confidence</span> = % of A-buyers who also buy B;{' '}
             <span className="font-mono-num">Lift &gt; 1.0x</span> indicates positive pairing affinity beyond chance.
           </div>
 
-          <div className="bg-white border border-emerald-950/10 rounded-xl overflow-hidden">
+          <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl overflow-hidden">
             {purchasePatterns.length === 0 ? (
               <div className="p-10 text-center">
-                <p className="text-sm font-semibold text-[#111C16]">
+                <p className="text-sm font-semibold text-slate-900">
                   No repeated basket pairs detected yet
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -441,7 +441,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-[#F6FAF7] border-b border-emerald-950/10 text-xs font-semibold text-slate-600">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
                     <tr>
                       <th className="py-3 px-4">Co-Purchased Product Pair</th>
                       <th className="py-3 px-4 text-right">Co-Occurrences</th>
@@ -451,29 +451,29 @@ export const CombosView: React.FC<CombosViewProps> = ({
                       <th className="py-3 px-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-emerald-950/10 text-sm">
+                  <tbody className="divide-y divide-slate-100 text-sm">
                     {purchasePatterns.map((pat) => {
                       const alreadyCombo = snapshot.combos.some(
                         (c) => [...c.productIds].sort().join('|') === pat.pairKey
                       );
                       return (
-                        <tr key={pat.pairKey} className="hover:bg-emerald-50/25">
+                        <tr key={pat.pairKey} className="hover:bg-slate-50/70 transition-colors">
                           <td className="py-3 px-4">
-                            <p className="font-semibold text-[#111C16]">
+                            <p className="font-semibold text-slate-900">
                               {pat.productA.name} + {pat.productB.name}
                             </p>
                             <p className="text-xs text-slate-500">{pat.evidenceSummary}</p>
                           </td>
-                          <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold">
+                          <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-slate-700">
                             {pat.coOccurrenceCount} / {pat.totalTransactions}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono-num text-xs">
+                          <td className="py-3 px-4 text-right font-mono-num text-xs text-slate-600">
                             {pat.supportPct}%
                           </td>
-                          <td className="py-3 px-4 text-right font-mono-num text-xs">
+                          <td className="py-3 px-4 text-right font-mono-num text-xs text-slate-600">
                             {pat.confidenceAToBPct}% / {pat.confidenceBToAPct}%
                           </td>
-                          <td className="py-3 px-4 text-right font-mono-num text-xs font-bold text-[#14532D]">
+                          <td className="py-3 px-4 text-right font-mono-num text-xs font-bold text-[#064E3B]">
                             {pat.lift}x
                           </td>
                           <td className="py-3 px-4 text-right">
@@ -483,7 +483,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleCreateFromPattern(pat)}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#14532D] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#064E3B] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 whitespace-nowrap transition-colors"
                               >
                                 <Plus className="w-3 h-3" />
                                 Create Combo
@@ -500,10 +500,10 @@ export const CombosView: React.FC<CombosViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="bg-white border border-emerald-950/10 rounded-xl overflow-hidden">
+        <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-[#F6FAF7] border-b border-emerald-950/10 text-xs font-semibold text-slate-600">
+              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4 text-right">
@@ -515,32 +515,32 @@ export const CombosView: React.FC<CombosViewProps> = ({
                   <th className="py-3 px-4">Explanation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {velocities.map((v) => {
                   const classColor =
                     v.classification === 'excess'
-                      ? 'text-red-700 font-semibold'
+                      ? 'text-rose-700 font-semibold'
                       : v.classification === 'slow'
                         ? 'text-amber-700 font-semibold'
                         : v.classification === 'fast'
-                          ? 'text-emerald-800 font-semibold'
+                          ? 'text-emerald-700 font-semibold'
                           : 'text-slate-700';
 
                   return (
-                    <tr key={v.product.id} className="hover:bg-emerald-50/25">
+                    <tr key={v.product.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#111C16]">{v.product.name}</p>
+                        <p className="font-semibold text-slate-900">{v.product.name}</p>
                         <p className="text-xs text-slate-500">
                           Batch age {v.oldestBatchAgeDays}d · Trend: {v.trend}
                         </p>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono-num text-xs">
+                      <td className="py-3 px-4 text-right font-mono-num text-xs text-slate-700">
                         {v.unitsSoldInPeriod} {v.product.unit}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold">
+                      <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-slate-900">
                         {v.product.currentStock} {v.product.unit}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono-num text-xs">
+                      <td className="py-3 px-4 text-right font-mono-num text-xs text-slate-600">
                         {v.daysOfCoverage !== null ? `${v.daysOfCoverage}d` : '—'}
                       </td>
                       <td className={`py-3 px-4 text-xs capitalize whitespace-nowrap ${classColor}`}>
@@ -562,16 +562,16 @@ export const CombosView: React.FC<CombosViewProps> = ({
 
       {/* Edit Combo Price & Dates Modal */}
       {editingCombo && liveEditMetrics && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30">
-          <div className="bg-white rounded-xl border border-emerald-950/15 max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[#111C16]">
+              <h2 className="font-display text-base font-bold text-slate-900">
                 Configure Combo Offer
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingCombo(null)}
-                className="p-1 text-slate-500"
+                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -580,7 +580,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
             <p className="text-xs text-slate-600">{editingCombo.itemsSummary}</p>
 
             {editError && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                 {editError}
               </div>
             )}
@@ -596,7 +596,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                   min="1"
                   value={editPrice}
                   onChange={(e) => setEditPrice(e.target.value)}
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -606,7 +606,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                     type="date"
                     value={editStart}
                     onChange={(e) => setEditStart(e.target.value)}
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-xs"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-xs focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -615,19 +615,19 @@ export const CombosView: React.FC<CombosViewProps> = ({
                     type="date"
                     value={editEnd}
                     onChange={(e) => setEditEnd(e.target.value)}
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-xs"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-xs focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-1 text-xs font-mono-num">
+              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1 text-xs font-mono-num">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Combined Product Cost</span>
-                  <span>{currency}{editingCombo.combinedCost}</span>
+                  <span className="text-slate-900">{currency}{editingCombo.combinedCost}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Estimated Gross Profit</span>
-                  <span className="font-semibold text-[#14532D]">
+                  <span className="font-semibold text-[#064E3B]">
                     {currency}{liveEditMetrics.profit}
                   </span>
                 </div>
@@ -635,7 +635,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                   <span className="text-slate-600">Estimated Gross Margin</span>
                   <span
                     className={`font-bold ${
-                      liveEditMetrics.marginPct < minMargin ? 'text-red-700' : 'text-emerald-800'
+                      liveEditMetrics.marginPct < minMargin ? 'text-rose-700' : 'text-emerald-700'
                     }`}
                   >
                     {liveEditMetrics.marginPct}%
@@ -649,7 +649,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                     type="checkbox"
                     checked={belowMarginAck}
                     onChange={(e) => setBelowMarginAck(e.target.checked)}
-                    className="mt-0.5"
+                    className="mt-0.5 accent-[#064E3B]"
                   />
                   <span>
                     Warning: Margin is below your {minMargin}% rule. Explicitly approve this lower-margin clearance offer.
@@ -663,7 +663,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                 type="button"
                 disabled={savingComboId === editingCombo.id}
                 onClick={() => void handleSaveEditor(false)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg disabled:opacity-50"
+                className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50"
               >
                 Save Draft
               </button>
@@ -671,7 +671,7 @@ export const CombosView: React.FC<CombosViewProps> = ({
                 type="button"
                 disabled={savingComboId === editingCombo.id}
                 onClick={() => void handleSaveEditor(true)}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] disabled:opacity-50 transition-colors"
               >
                 {savingComboId === editingCombo.id ? 'Saving...' : 'Approve & Save Offer'}
               </button>

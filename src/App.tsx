@@ -125,25 +125,27 @@ function TaazaOpsApp() {
     workspace.user?.photoURL || '/src/assets/images/avatar_shop_owner_1797271309225.jpg';
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-r border-emerald-950/10">
-      <div className="px-5 py-5 border-b border-emerald-950/10">
+    <div className="flex flex-col h-full bg-white border-r border-slate-200/80">
+      <div className="px-5 py-4 border-b border-slate-200/80">
         <TaazaOpsLogo />
-        <p className="mt-1.5 text-xs text-slate-500">Smarter Stock. Fresher Business.</p>
+        <p className="mt-1 text-[11px] font-medium text-slate-500">
+          SmartStock Retail Operations
+        </p>
       </div>
 
       {/* Multi-Shop Workspace Switcher */}
-      <div className="px-4 py-3 border-b border-emerald-950/10 bg-[#F6FAF7] space-y-2">
+      <div className="px-4 py-3 border-b border-slate-200/80 bg-slate-50/70 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-medium text-slate-500">
-            {workspace.isCloudMode ? 'Cloud Shop Location' : 'Demo Shop Location'}
-          </p>
+          <span className="text-[11px] font-semibold text-slate-600">
+            {workspace.isCloudMode ? 'Cloud Synced Shop' : 'Demo Mode Shop'}
+          </span>
           <button
             type="button"
             onClick={() => {
               setShopModalError(null);
               setNewShopModalOpen(true);
             }}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#14532D] hover:underline"
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#059669] hover:text-[#064E3B] transition-colors"
           >
             <Plus className="w-3 h-3" />
             New Shop
@@ -154,7 +156,7 @@ function TaazaOpsApp() {
           aria-label="Switch active shop location"
           value={workspace.snapshot.business.id}
           onChange={(e) => void workspace.switchShop(e.target.value)}
-          className="w-full px-2.5 py-1.5 text-xs font-bold text-[#111C16] bg-white border border-emerald-950/15 rounded-lg focus:outline-none focus:border-[#14532D]"
+          className="w-full px-2.5 py-1.5 text-xs font-semibold text-slate-900 bg-white border border-slate-200 rounded-lg shadow-2xs focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
         >
           {workspace.shops.map((shop) => (
             <option key={shop.id} value={shop.id}>
@@ -164,10 +166,10 @@ function TaazaOpsApp() {
         </select>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4" aria-label="Primary Navigation">
+      <nav className="flex-1 overflow-y-auto px-3 py-3.5 space-y-5" aria-label="Primary Navigation">
         {NAV_GROUPS.map((groupName) => (
           <div key={groupName} className="space-y-0.5">
-            <p className="px-3 pb-1 text-[11px] font-semibold text-slate-400">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               {groupName}
             </p>
             {NAV_ITEMS.filter((item) => item.group === groupName).map((item) => {
@@ -181,13 +183,13 @@ function TaazaOpsApp() {
                     setActiveSection(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium rounded-lg transition-all whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#14532D] text-white'
-                      : 'text-slate-700 hover:bg-emerald-50/80 hover:text-[#14532D]'
+                      ? 'bg-[#064E3B] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-200' : 'text-slate-400'}`} />
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -197,16 +199,16 @@ function TaazaOpsApp() {
       </nav>
 
       {/* User Profile & Auth */}
-      <div className="p-4 border-t border-emerald-950/10 space-y-3">
+      <div className="p-4 border-t border-slate-200/80 bg-slate-50/40 space-y-3">
         <div className="flex items-center gap-3">
           <img
             src={avatarSrc}
             alt="Shop owner profile"
             referrerPolicy="no-referrer"
-            className="w-9 h-9 rounded-lg object-cover border border-emerald-950/15 shrink-0 bg-emerald-50"
+            className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0 bg-emerald-50"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-[#111C16] truncate">
+            <p className="text-xs font-semibold text-slate-900 truncate">
               {workspace.user?.displayName || 'Demo Shop Owner'}
             </p>
             <p className="text-[11px] text-slate-500 truncate">
@@ -218,7 +220,7 @@ function TaazaOpsApp() {
           <button
             type="button"
             onClick={workspace.handleSignOut}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-[#F6FAF7] border border-emerald-950/15 rounded-lg hover:bg-emerald-50 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg shadow-2xs hover:bg-slate-50 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             Logout
@@ -230,7 +232,7 @@ function TaazaOpsApp() {
               setMobileMenuOpen(false);
               setAuthModalOpen(true);
             }}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg shadow-xs hover:bg-[#065F46] transition-colors"
           >
             <LogIn className="w-3.5 h-3.5" />
             Sign In / Cloud Sync
@@ -241,7 +243,7 @@ function TaazaOpsApp() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6FAF7] text-[#111C16] flex">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -255,7 +257,7 @@ function TaazaOpsApp() {
             type="button"
             aria-label="Close navigation menu"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex-1 bg-black/35"
+            className="flex-1 bg-slate-900/40 backdrop-blur-[1px]"
           />
         </div>
       )}
@@ -263,19 +265,25 @@ function TaazaOpsApp() {
       {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-emerald-950/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation"
-              className="lg:hidden p-2 text-slate-600 hover:text-[#111C16] rounded-lg hover:bg-emerald-50"
+              className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <span className="font-display text-sm font-bold text-[#111C16] truncate whitespace-nowrap">
-              {activeNavLabel}
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-display text-sm font-bold text-slate-900 truncate whitespace-nowrap">
+                {activeNavLabel}
+              </span>
+              <span className="hidden sm:inline text-slate-300">/</span>
+              <span className="hidden sm:inline text-xs font-medium text-slate-500 truncate max-w-[180px]">
+                {workspace.snapshot.business.name}
+              </span>
+            </div>
           </div>
 
           <form onSubmit={handleGlobalSearchSubmit} className="hidden md:flex flex-1 max-w-md relative">
@@ -284,31 +292,44 @@ function TaazaOpsApp() {
               type="text"
               value={globalSearch}
               onChange={(e) => setGlobalSearch(e.target.value)}
-              placeholder="Search products, SKUs, or barcodes (press Enter)..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F6FAF7] border border-emerald-950/15 rounded-lg focus:outline-none focus:border-[#14532D]"
+              placeholder="Search products, SKUs, or barcodes..."
+              className="w-full pl-9 pr-14 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 transition-all"
             />
+            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono-num text-slate-400">
+              Enter
+            </span>
           </form>
 
           <div className="flex items-center gap-2 shrink-0">
+            {activeSection !== 'sales' && (
+              <button
+                type="button"
+                onClick={() => setActiveSection('sales')}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#064E3B] rounded-lg shadow-xs hover:bg-[#065F46] transition-colors whitespace-nowrap shrink-0"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" />
+                New Sale
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setNotifOpen(true)}
               aria-label="Open notifications"
-              className="relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-emerald-950/15 rounded-lg hover:bg-emerald-50 transition-colors whitespace-nowrap shrink-0"
+              className="relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg shadow-2xs hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
             >
-              <Bell className="w-4 h-4 text-[#14532D]" />
+              <Bell className="w-4 h-4 text-[#059669]" />
               <span className="hidden sm:inline">Alerts</span>
               {unreadCount > 0 && (
-                <span className="font-mono-num font-bold text-red-700">({unreadCount})</span>
+                <span className="font-mono-num font-bold text-rose-600">({unreadCount})</span>
               )}
             </button>
             {!workspace.user && (
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg shadow-2xs hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
               >
-                <LogIn className="w-3.5 h-3.5" />
+                <LogIn className="w-3.5 h-3.5 text-[#064E3B]" />
                 <span>Sign In</span>
               </button>
             )}
@@ -317,18 +338,18 @@ function TaazaOpsApp() {
 
         {/* Sync Error / Loading Banner */}
         {workspace.syncError && (
-          <div className="mx-4 sm:mx-6 mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+          <div className="mx-4 sm:mx-6 mt-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
             Cloud sync notice: {workspace.syncError}
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
           {workspace.loading ? (
             <div className="space-y-4 py-8">
-              <div className="h-8 w-64 bg-emerald-100/70 rounded animate-pulse" />
+              <div className="h-8 w-64 bg-slate-200/70 rounded-lg animate-pulse" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-28 bg-white border border-emerald-950/10 rounded-xl animate-pulse" />
+                  <div key={i} className="h-28 bg-white border border-slate-200/80 rounded-xl animate-pulse" />
                 ))}
               </div>
             </div>
@@ -422,23 +443,23 @@ function TaazaOpsApp() {
 
       {/* Create Shop Modal */}
       {newShopModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="bg-white rounded-xl border border-emerald-950/15 shadow-xl w-full max-w-md p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-md p-6">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h2 className="font-display text-lg font-bold text-[#111C16]">
+              <h2 className="font-display text-lg font-bold text-slate-900">
                 Add New Shop Location
               </h2>
               <button
                 type="button"
                 onClick={() => setNewShopModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600 rounded"
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {shopModalError && (
-              <div className="mb-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+              <div className="mb-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                 {shopModalError}
               </div>
             )}
@@ -453,7 +474,7 @@ function TaazaOpsApp() {
                   value={newShopName}
                   onChange={(e) => setNewShopName(e.target.value)}
                   placeholder="e.g. TaazaMart Jayanagar Branch"
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#059669]"
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
@@ -465,7 +486,7 @@ function TaazaOpsApp() {
                     value={newShopTagline}
                     onChange={(e) => setNewShopTagline(e.target.value)}
                     placeholder="Neighborhood fresh store"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#059669]"
                   />
                 </div>
                 <div>
@@ -476,7 +497,7 @@ function TaazaOpsApp() {
                     required
                     value={newShopCurrency}
                     onChange={(e) => setNewShopCurrency(e.target.value)}
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#059669]"
                   />
                 </div>
               </div>
@@ -486,7 +507,7 @@ function TaazaOpsApp() {
                   type="checkbox"
                   checked={newShopSeedDemo}
                   onChange={(e) => setNewShopSeedDemo(e.target.checked)}
-                  className="rounded border-emerald-950/25 accent-[#14532D]"
+                  className="rounded border-slate-300 accent-[#064E3B]"
                 />
                 Seed starter demo catalog, batches, and suppliers for this branch
               </label>
@@ -499,14 +520,14 @@ function TaazaOpsApp() {
                 <button
                   type="button"
                   onClick={() => setNewShopModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 rounded-lg"
+                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingShop}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg shadow-xs hover:bg-[#065F46] disabled:opacity-50"
                 >
                   {creatingShop ? 'Creating...' : 'Create & Switch'}
                 </button>

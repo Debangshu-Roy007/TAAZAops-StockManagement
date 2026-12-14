@@ -85,9 +85,9 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
   };
 
   const priorityTextColor = (priority: PriorityLevel) => {
-    if (priority === 'high') return 'text-red-700';
+    if (priority === 'high') return 'text-rose-700';
     if (priority === 'medium') return 'text-amber-700';
-    return 'text-emerald-800';
+    return 'text-emerald-700';
   };
 
   const formatTime = (iso?: string) => {
@@ -191,14 +191,16 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/25 backdrop-blur-[1px]">
-      <div className="w-full max-w-lg bg-white h-full border-l border-emerald-950/10 flex flex-col shadow-xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs">
+      <div className="w-full max-w-lg bg-white h-full border-l border-slate-200 flex flex-col shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-emerald-950/10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <Bell className="w-4 h-4 text-[#14532D]" />
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+              <Bell className="w-4 h-4" />
+            </div>
             <div>
-              <h2 className="font-display text-base font-bold text-[#111C16]">
+              <h2 className="font-display text-base font-bold text-slate-900">
                 Notification Centre
               </h2>
               <p className="text-[11px] text-slate-500">{shopName}</p>
@@ -208,7 +210,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
             <button
               type="button"
               onClick={onMarkAllRead}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#14532D] hover:bg-emerald-50 rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#064E3B] hover:bg-emerald-50 rounded-md transition-colors whitespace-nowrap"
             >
               <CheckCheck className="w-3.5 h-3.5" />
               Mark read
@@ -217,7 +219,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close notifications"
-              className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100"
+              className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -225,7 +227,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
         </div>
 
         {/* Status Workflow Tabs + Severity Filter */}
-        <div className="px-5 py-3 border-b border-emerald-950/10 bg-[#F6FAF7] space-y-2.5">
+        <div className="px-5 py-3 border-b border-slate-200 bg-slate-50 space-y-2.5">
           <div className="flex flex-wrap items-center gap-1">
             {(
               [
@@ -241,8 +243,8 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 onClick={() => setFilterStatus(tab.id)}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   filterStatus === tab.id
-                    ? 'bg-white text-[#14532D] shadow-xs border border-emerald-950/10'
-                    : 'text-slate-600 hover:text-[#111C16]'
+                    ? 'bg-white text-slate-900 shadow-xs border border-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
@@ -259,8 +261,8 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 onClick={() => setFilterPriority(level)}
                 className={`px-2 py-1 rounded capitalize transition-colors ${
                   filterPriority === level
-                    ? 'bg-[#14532D] text-white font-semibold'
-                    : 'text-slate-600 hover:bg-emerald-50'
+                    ? 'bg-[#064E3B] text-white font-semibold'
+                    : 'text-slate-600 hover:bg-slate-200/70'
                 }`}
               >
                 {level}
@@ -270,11 +272,11 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
         </div>
 
         {/* Alerts List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-emerald-950/10">
+        <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
           {filtered.length === 0 ? (
             <div className="p-8 text-center">
               <p className="text-sm font-medium text-slate-700">
-                No alerts matching this status & severity filter
+                No alerts matching this status &amp; severity filter
               </p>
               <p className="mt-1 text-xs text-slate-500">
                 Operational alerts track expiry batches, low inventory, slow movers, and pending combos automatically.
@@ -286,10 +288,10 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 key={n.id}
                 className={`p-4 transition-colors space-y-2 ${
                   n.status === 'resolved'
-                    ? 'bg-slate-50/60 opacity-75'
+                    ? 'bg-slate-50/70 opacity-75'
                     : n.status === 'acknowledged'
                       ? 'bg-white'
-                      : 'bg-emerald-50/30'
+                      : 'bg-emerald-50/35'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -302,7 +304,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-semibold text-[#111C16]">{n.title}</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">{n.title}</h3>
                   <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{n.message}</p>
                 </div>
 
@@ -322,7 +324,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                       onNavigate(sectionForType(n.type));
                       onClose();
                     }}
-                    className="text-xs font-semibold text-[#14532D] hover:underline"
+                    className="text-xs font-semibold text-[#064E3B] hover:underline"
                   >
                     Open Module
                   </button>
@@ -332,7 +334,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => void onAcknowledge(n.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-emerald-950/15 rounded-md hover:bg-emerald-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition-colors"
                       >
                         <Check className="w-3 h-3" />
                         Acknowledge
@@ -342,7 +344,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => void onResolve(n.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#166534]"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-[#064E3B] rounded-md hover:bg-[#065F46] transition-colors"
                       >
                         <CheckCircle2 className="w-3 h-3" />
                         Resolve
@@ -351,7 +353,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => void onReopen(n.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-emerald-950/15 rounded-md hover:bg-slate-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition-colors"
                       >
                         <RotateCcw className="w-3 h-3" />
                         Reopen
@@ -365,13 +367,13 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
         </div>
 
         {/* External Channels: Browser Push & Email Digest */}
-        <div className="p-4 border-t border-emerald-950/10 bg-[#F6FAF7] space-y-3 text-xs">
+        <div className="p-4 border-t border-slate-200 bg-slate-50 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-[#111C16]">Push & Email Integrations</span>
+            <span className="font-semibold text-slate-900">Push &amp; Email Integrations</span>
             <button
               type="button"
               onClick={handleTriggerBrowserPush}
-              className="inline-flex items-center gap-1 px-2.5 py-1 font-medium text-[#14532D] bg-white border border-emerald-950/15 rounded-md hover:bg-emerald-50"
+              className="inline-flex items-center gap-1 px-2.5 py-1 font-medium text-[#064E3B] bg-white border border-slate-200 rounded-md hover:bg-emerald-50 hover:border-emerald-200 transition-colors"
             >
               <BellRing className="w-3.5 h-3.5" />
               Test Browser Push
@@ -387,12 +389,12 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 value={recipientEmail}
                 onChange={(e) => setRecipientEmail(e.target.value)}
                 placeholder="owner@store.com"
-                className="flex-1 px-2.5 py-1.5 bg-white border border-emerald-950/15 rounded-md text-xs"
+                className="flex-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#064E3B]"
               />
               <button
                 type="submit"
                 disabled={emailSending}
-                className="inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#166534] disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-white bg-[#064E3B] rounded-md hover:bg-[#065F46] disabled:opacity-50 whitespace-nowrap transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 {emailSending ? 'Sending...' : 'Send Email Digest'}
@@ -406,7 +408,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
             {emailStatusMsg && (
               <p
                 className={`text-[11px] font-medium ${
-                  emailStatusMsg.ok ? 'text-emerald-800' : 'text-red-700'
+                  emailStatusMsg.ok ? 'text-emerald-700' : 'text-rose-700'
                 }`}
               >
                 {emailStatusMsg.text}

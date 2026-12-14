@@ -223,16 +223,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-            Reports & Analytics
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+            Reports &amp; Analytics
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-0.5 text-sm text-slate-500">
             Financial gross profit, inventory valuation, waste losses, combo performance, and CSV exports.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 p-1 bg-emerald-950/5 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200/70">
             {(
               [
                 { id: 'all', label: 'All Time' },
@@ -246,8 +246,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                 onClick={() => setDateRange(opt.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   dateRange === opt.id
-                    ? 'bg-white text-[#14532D] shadow-xs'
-                    : 'text-slate-600 hover:text-[#111C16]'
+                    ? 'bg-white text-[#064E3B] shadow-xs font-semibold'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {opt.label}
@@ -257,7 +257,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg shadow-xs hover:bg-[#065F46] transition-colors whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             Export CSV
@@ -267,9 +267,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-[#064E3B] rounded-xl p-4 shadow-xs">
           <p className="text-xs font-medium text-slate-500">Sales Revenue</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-bold text-[#111C16]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-slate-900">
             {currency}{metrics.revenue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
           <p className="mt-1 text-xs text-slate-500 font-mono-num">
@@ -277,19 +277,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
           </p>
         </div>
 
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-[#059669] rounded-xl p-4 shadow-xs">
           <p className="text-xs font-medium text-slate-500">Gross Profit (Not Net Profit)</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-bold text-[#14532D]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-[#059669]">
             {currency}{metrics.grossProfit.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
-          <p className="mt-1 text-xs text-emerald-800 font-mono-num">
-            Gross Margin: {metrics.grossMarginPct.toFixed(1)}% (excludes store overhead)
+          <p className="mt-1 text-xs text-[#064E3B] font-mono-num">
+            Gross Margin: {metrics.grossMarginPct.toFixed(1)}% (excludes overhead)
           </p>
         </div>
 
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-slate-400 rounded-xl p-4 shadow-xs">
           <p className="text-xs font-medium text-slate-500">Inventory Valuation</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-bold text-[#111C16]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-slate-900">
             {currency}{metrics.inventoryCostValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
           <p className="mt-1 text-xs text-slate-500 font-mono-num">
@@ -297,9 +297,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
           </p>
         </div>
 
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
-          <p className="text-xs font-medium text-slate-500">Expiry & Damage Losses</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-bold text-red-700">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-rose-500 rounded-xl p-4 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">Expiry &amp; Damage Losses</p>
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-rose-600">
             {currency}{metrics.expiryDamageLoss.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -309,9 +309,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
       </div>
 
       {/* Product Revenue vs Gross Profit Chart */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl p-5">
-        <h2 className="font-display text-base font-bold text-[#111C16] mb-1">
-          Revenue & Gross Profit by Product
+      <div className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+        <h2 className="font-display text-base font-bold text-slate-900 mb-1">
+          Revenue &amp; Gross Profit by Product
         </h2>
         <p className="text-xs text-slate-500 mb-4">
           Gross profit equals line revenue minus unit purchase cost; store rent, salaries, and utilities are excluded.
@@ -324,15 +324,24 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={productRevenueChart} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5EFE8" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value) => [`${currency}${Number(value).toLocaleString()}`, undefined]}
-                  contentStyle={{ borderRadius: '10px', border: '1px solid #D1E7D8', fontSize: '12px' }}
+                  contentStyle={{
+                    backgroundColor: '#0F172A',
+                    border: '1px solid #1E293B',
+                    borderRadius: '10px',
+                    color: '#F8FAFC',
+                    fontSize: '12px',
+                    boxShadow: '0 10px 25px -5px rgb(15 23 42 / 0.35)',
+                  }}
+                  itemStyle={{ color: '#F8FAFC' }}
+                  labelStyle={{ color: '#94A3B8', fontWeight: 600 }}
                 />
-                <Bar dataKey="revenue" name="Revenue" fill="#14532D" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="grossProfit" name="Gross Profit" fill="#22C55E" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="revenue" name="Revenue" fill="#064E3B" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="grossProfit" name="Gross Profit" fill="#059669" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -340,8 +349,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
       </div>
 
       {/* Report Tabs */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-emerald-950/10 bg-[#F6FAF7] flex flex-wrap gap-1">
+      <div className="bg-white border border-slate-200/80 rounded-xl shadow-xs overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200/80 bg-slate-50/70 flex flex-wrap gap-1">
           {(
             [
               { id: 'sales', label: 'Sales & Gross Profit' },
@@ -358,8 +367,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
               onClick={() => setReportTab(t.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 reportTab === t.id
-                  ? 'bg-white text-[#14532D] shadow-xs'
-                  : 'text-slate-600 hover:text-[#111C16]'
+                  ? 'bg-white text-[#064E3B] shadow-xs font-semibold border border-slate-200/70'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {t.label}
@@ -370,7 +379,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
         <div className="overflow-x-auto">
           {reportTab === 'sales' && (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-950/10 text-slate-600 bg-white">
+              <thead className="border-b border-slate-200/80 text-slate-600 bg-white">
                 <tr>
                   <th className="py-3 px-4">Invoice</th>
                   <th className="py-3 px-4">Date</th>
@@ -381,15 +390,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                   <th className="py-3 px-4 text-right">Margin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10 font-mono-num">
+              <tbody className="divide-y divide-slate-200/80 font-mono-num">
                 {filteredSales.map((s) => (
-                  <tr key={s.id}>
-                    <td className="py-2.5 px-4 font-semibold text-[#111C16]">{s.invoiceNumber}</td>
+                  <tr key={s.id} className="hover:bg-slate-50/70">
+                    <td className="py-2.5 px-4 font-semibold text-slate-900">{s.invoiceNumber}</td>
                     <td className="py-2.5 px-4 text-slate-600">{s.createdAt.slice(0, 10)}</td>
                     <td className="py-2.5 px-4 uppercase text-slate-600">{s.paymentMethod}</td>
                     <td className="py-2.5 px-4 text-right">{currency}{s.totalRevenue.toFixed(0)}</td>
                     <td className="py-2.5 px-4 text-right text-slate-600">{currency}{s.totalCost.toFixed(0)}</td>
-                    <td className="py-2.5 px-4 text-right font-semibold text-[#14532D]">{currency}{s.grossProfit.toFixed(0)}</td>
+                    <td className="py-2.5 px-4 text-right font-semibold text-[#059669]">{currency}{s.grossProfit.toFixed(0)}</td>
                     <td className="py-2.5 px-4 text-right">{s.grossMarginPct}%</td>
                   </tr>
                 ))}
@@ -399,7 +408,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
           {reportTab === 'inventory' && (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-950/10 text-slate-600">
+              <thead className="border-b border-slate-200/80 text-slate-600">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Category</th>
@@ -409,14 +418,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                   <th className="py-3 px-4 text-right">Retail Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10">
+              <tbody className="divide-y divide-slate-200/80">
                 {snapshot.products.map((p) => (
-                  <tr key={p.id}>
-                    <td className="py-2.5 px-4 font-semibold text-[#111C16]">{p.name}</td>
+                  <tr key={p.id} className="hover:bg-slate-50/70">
+                    <td className="py-2.5 px-4 font-semibold text-slate-900">{p.name}</td>
                     <td className="py-2.5 px-4 text-slate-600">{p.category}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">{p.currentStock} {p.unit}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">{currency}{p.purchaseCost}</td>
-                    <td className="py-2.5 px-4 text-right font-mono-num font-semibold text-[#14532D]">
+                    <td className="py-2.5 px-4 text-right font-mono-num font-semibold text-[#064E3B]">
                       {currency}{(p.currentStock * p.purchaseCost).toLocaleString()}
                     </td>
                     <td className="py-2.5 px-4 text-right font-mono-num">
@@ -430,7 +439,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
           {reportTab === 'slow' && (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-950/10 text-slate-600">
+              <thead className="border-b border-slate-200/80 text-slate-600">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Velocity Tier</th>
@@ -439,10 +448,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                   <th className="py-3 px-4">Explanation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10">
+              <tbody className="divide-y divide-slate-200/80">
                 {velocities.map((v) => (
-                  <tr key={v.product.id}>
-                    <td className="py-2.5 px-4 font-semibold text-[#111C16]">{v.product.name}</td>
+                  <tr key={v.product.id} className="hover:bg-slate-50/70">
+                    <td className="py-2.5 px-4 font-semibold text-slate-900">{v.product.name}</td>
                     <td className="py-2.5 px-4 capitalize font-semibold">{v.classification}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">{v.unitsSoldInPeriod}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">{v.product.currentStock}</td>
@@ -455,17 +464,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
           {reportTab === 'losses' && (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-950/10 text-slate-600">
+              <thead className="border-b border-slate-200/80 text-slate-600">
                 <tr>
                   <th className="py-3 px-4">Date</th>
-                  <th className="py-3 px-4">Product & Batch</th>
+                  <th className="py-3 px-4">Product &amp; Batch</th>
                   <th className="py-3 px-4">Reason</th>
                   <th className="py-3 px-4 text-right">Qty</th>
                   <th className="py-3 px-4 text-right">Est. Cost Loss</th>
                   <th className="py-3 px-4">Inspection Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10">
+              <tbody className="divide-y divide-slate-200/80">
                 {filteredLosses.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-6 text-center text-slate-500">
@@ -474,12 +483,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                   </tr>
                 ) : (
                   filteredLosses.map((l) => (
-                    <tr key={l.id}>
+                    <tr key={l.id} className="hover:bg-slate-50/70">
                       <td className="py-2.5 px-4 font-mono-num">{l.createdAt.slice(0, 10)}</td>
                       <td className="py-2.5 px-4 font-semibold">{l.productName} ({l.batchNumber})</td>
                       <td className="py-2.5 px-4 uppercase">{l.reason}</td>
                       <td className="py-2.5 px-4 text-right font-mono-num">{l.quantity}</td>
-                      <td className="py-2.5 px-4 text-right font-mono-num text-red-700 font-semibold">
+                      <td className="py-2.5 px-4 text-right font-mono-num text-rose-600 font-semibold">
                         {currency}{l.estimatedLoss}
                       </td>
                       <td className="py-2.5 px-4 text-slate-600">{l.conditionNotes}</td>
@@ -492,11 +501,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
           {reportTab === 'combos' && (
             <div className="space-y-2">
-              <p className="px-4 pt-3 text-xs text-amber-800">
+              <p className="px-4 pt-3 text-xs text-amber-700">
                 Note: Values below reflect approved/proposed bundle unit economics. Causal sales lift cannot be claimed without multi-period before/after comparison data.
               </p>
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-emerald-950/10 text-slate-600">
+                <thead className="border-b border-slate-200/80 text-slate-600">
                   <tr>
                     <th className="py-3 px-4">Offer Name</th>
                     <th className="py-3 px-4">Status</th>
@@ -506,14 +515,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                     <th className="py-3 px-4 text-right">Est. Margin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-emerald-950/10">
+                <tbody className="divide-y divide-slate-200/80">
                   {snapshot.combos.map((c) => (
-                    <tr key={c.id}>
+                    <tr key={c.id} className="hover:bg-slate-50/70">
                       <td className="py-2.5 px-4 font-semibold">{c.name}</td>
                       <td className="py-2.5 px-4 uppercase">{c.status}</td>
                       <td className="py-2.5 px-4 text-right font-mono-num">{currency}{c.comboPrice}</td>
                       <td className="py-2.5 px-4 text-right font-mono-num">{currency}{c.combinedCost}</td>
-                      <td className="py-2.5 px-4 text-right font-mono-num text-[#14532D] font-semibold">
+                      <td className="py-2.5 px-4 text-right font-mono-num text-[#059669] font-semibold">
                         {currency}{c.estimatedProfit}
                       </td>
                       <td className="py-2.5 px-4 text-right font-mono-num">{c.estimatedMarginPct}%</td>
@@ -526,7 +535,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
 
           {reportTab === 'demand' && (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-950/10 text-slate-600">
+              <thead className="border-b border-slate-200/80 text-slate-600">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4 text-right">30d Units Sold</th>
@@ -535,9 +544,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ snapshot }) => {
                   <th className="py-3 px-4">Confidence</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10">
+              <tbody className="divide-y divide-slate-200/80">
                 {forecasts.map((f) => (
-                  <tr key={f.product.id}>
+                  <tr key={f.product.id} className="hover:bg-slate-50/70">
                     <td className="py-2.5 px-4 font-semibold">{f.product.name}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">{f.historicalUnits30d}</td>
                     <td className="py-2.5 px-4 text-right font-mono-num">

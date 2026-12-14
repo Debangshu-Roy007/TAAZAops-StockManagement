@@ -47,19 +47,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onGoogleSig
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="bg-white rounded-xl border border-emerald-950/15 shadow-2xl w-full max-w-md overflow-hidden">
-        <div className="px-6 py-5 border-b border-emerald-950/10 bg-[#F6FAF7] flex items-center justify-between gap-3">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+        <div className="px-6 py-5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-3">
           <TaazaOpsLogo />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sign in dialog"
-            className="p-1.5 text-slate-500 hover:text-[#111C16] rounded-lg hover:bg-white transition-colors"
+            className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,7 +67,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onGoogleSig
 
         <div className="p-6 space-y-5">
           <div>
-            <h2 id="auth-modal-title" className="font-display text-xl font-bold text-[#111C16]">
+            <h2 id="auth-modal-title" className="font-display text-xl font-bold text-slate-900">
               Sign in to Cloud Workspace
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -76,8 +76,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onGoogleSig
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -87,7 +87,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onGoogleSig
               type="button"
               disabled={loading}
               onClick={handleGoogleClick}
-              className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-white bg-[#064E3B] rounded-lg shadow-xs hover:bg-[#065F46] transition-colors disabled:opacity-60"
             >
               <LogIn className="w-4 h-4" />
               {loading ? 'Connecting to Google...' : 'Continue with Google'}
@@ -96,18 +96,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onGoogleSig
             <button
               type="button"
               onClick={onClose}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#14532D] bg-[#F6FAF7] border border-emerald-950/15 rounded-lg hover:bg-emerald-50 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#064E3B] bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors"
             >
               Continue in Local Demo Mode
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-2 text-xs text-slate-600">
+          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-600">
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#14532D] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#111C16]">Google OAuth Active:</strong> Instant store provisioning with isolated branch security rules.
+                <strong className="text-slate-900">Google OAuth Active:</strong> Instant store provisioning with isolated branch security rules.
               </span>
             </div>
             <div className="flex items-start gap-2">

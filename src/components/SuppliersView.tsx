@@ -143,10 +143,10 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-            Supplier Management & Purchase Costs
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+            Supplier Management &amp; Purchase Costs
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-500">
             Manage vendor contacts, supplied catalog SKUs, restock batch history, and wholesale spend for {snapshot.business.name}.
           </p>
         </div>
@@ -154,7 +154,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors shrink-0 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors shadow-xs shrink-0 whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           Add Supplier
@@ -163,34 +163,34 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
 
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-[#064E3B] shadow-xs rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Registered Suppliers</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-semibold text-[#111C16]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-slate-900">
             {totals.totalSuppliers}
           </p>
         </div>
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-[#059669] shadow-xs rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Linked Catalog SKUs</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-semibold text-[#111C16]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-slate-900">
             {totals.suppliedSkus}
           </p>
         </div>
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-[#064E3B] shadow-xs rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Current Stock Cost Value</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-semibold text-[#14532D]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-[#064E3B]">
             {currency}{totals.totalStockValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
         </div>
-        <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+        <div className="bg-white border border-slate-200/80 border-t-2 border-t-slate-400 shadow-xs rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500">Logged Batch Purchase Spend</p>
-          <p className="mt-1.5 font-mono-num text-2xl font-semibold text-[#111C16]">
+          <p className="mt-1.5 font-mono-num text-2xl font-bold text-slate-900">
             {currency}{totals.totalSpend.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </p>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl p-4">
+      <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-4">
         <div className="relative max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -198,17 +198,17 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search supplier name, contact person, phone, or email..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-[#F6FAF7] border border-emerald-950/15 rounded-lg focus:outline-none focus:border-[#14532D]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
           />
         </div>
       </div>
 
       {/* Supplier Directory Table */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl overflow-hidden">
         {filteredMetrics.length === 0 ? (
           <div className="p-10 text-center">
             <Building2 className="w-7 h-7 text-slate-400 mx-auto" />
-            <p className="mt-2 text-sm font-semibold text-[#111C16]">No suppliers found</p>
+            <p className="mt-2 text-sm font-semibold text-slate-900">No suppliers found</p>
             <p className="mt-1 text-xs text-slate-500">
               Add wholesale vendors to track contact details, supplied SKUs, and batch purchase costs.
             </p>
@@ -216,9 +216,9 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-[#F6FAF7] border-b border-emerald-950/10 text-xs font-semibold text-slate-600">
+              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
                 <tr>
-                  <th className="py-3 px-4">Supplier & Terms</th>
+                  <th className="py-3 px-4">Supplier &amp; Terms</th>
                   <th className="py-3 px-4">Contact Information</th>
                   <th className="py-3 px-4 text-right">Supplied SKUs</th>
                   <th className="py-3 px-4 text-right">Stock Cost</th>
@@ -227,16 +227,16 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-950/10 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredMetrics.map((m) => (
-                  <tr key={m.supplier.id} className="hover:bg-emerald-50/30 transition-colors">
+                  <tr key={m.supplier.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="py-3 px-4">
                       <button
                         type="button"
                         onClick={() => setSelectedSupplierId(m.supplier.id)}
                         className="text-left group"
                       >
-                        <p className="font-semibold text-[#111C16] group-hover:text-[#14532D] group-hover:underline">
+                        <p className="font-semibold text-slate-900 group-hover:text-[#064E3B] group-hover:underline">
                           {m.supplier.name}
                         </p>
                         <p className="text-xs text-slate-500">
@@ -253,14 +253,14 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                       </p>
                     </td>
                     <td className="py-3 px-4 text-right font-mono-num text-xs">
-                      <p className="font-semibold text-[#111C16]">{m.totalSkus} SKUs</p>
+                      <p className="font-semibold text-slate-900">{m.totalSkus} SKUs</p>
                       <p className="text-slate-500">{m.totalUnitsOnHand} units on hand</p>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-[#14532D]">
+                    <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-[#064E3B]">
                       {currency}{m.stockCostValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                     </td>
                     <td className="py-3 px-4 text-right font-mono-num text-xs">
-                      <p className="font-semibold text-[#111C16]">
+                      <p className="font-semibold text-slate-900">
                         {currency}{m.totalPurchaseSpend.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                       </p>
                       <p className="text-slate-500">
@@ -275,7 +275,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setSelectedSupplierId(m.supplier.id)}
-                          className="px-2 py-1 text-xs font-medium text-[#14532D] hover:bg-emerald-50 rounded"
+                          className="px-2.5 py-1 text-xs font-medium text-[#064E3B] hover:bg-emerald-50 rounded-md transition-colors"
                         >
                           History
                         </button>
@@ -283,7 +283,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                           type="button"
                           onClick={() => openEdit(m.supplier)}
                           title="Edit supplier"
-                          className="p-1.5 text-slate-500 hover:text-[#14532D] hover:bg-emerald-50 rounded"
+                          className="p-1.5 text-slate-500 hover:text-[#064E3B] hover:bg-emerald-50 rounded-md transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -294,7 +294,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                             setConfirmDelete(m.supplier);
                           }}
                           title="Delete supplier"
-                          className="p-1.5 text-slate-500 hover:text-red-700 hover:bg-red-50 rounded"
+                          className="p-1.5 text-slate-500 hover:text-rose-700 hover:bg-rose-50 rounded-md transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -310,21 +310,21 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
 
       {/* Supplier Detail Drawer */}
       {selectedMetrics && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/25">
-          <div className="w-full max-w-xl bg-white h-full border-l border-emerald-950/10 flex flex-col shadow-xl">
-            <div className="px-6 py-4 border-b border-emerald-950/10 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs">
+          <div className="w-full max-w-xl bg-white h-full border-l border-slate-200 flex flex-col shadow-2xl">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <p className="text-xs text-slate-500">
                   {selectedMetrics.supplier.paymentTerms || 'Wholesale Supplier'}
                 </p>
-                <h2 className="font-display text-lg font-bold text-[#111C16]">
+                <h2 className="font-display text-lg font-bold text-slate-900">
                   {selectedMetrics.supplier.name}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSupplierId(null)}
-                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100"
+                className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -333,9 +333,9 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
             <div className="p-6 flex-1 overflow-y-auto space-y-6">
               {/* Contact & Cost Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-1">
+                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1">
                   <span className="text-slate-500">Primary Contact</span>
-                  <p className="font-semibold text-[#111C16]">
+                  <p className="font-semibold text-slate-900">
                     {selectedMetrics.supplier.contactPerson || 'Not specified'}
                   </p>
                   {selectedMetrics.supplier.phone && (
@@ -350,9 +350,9 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                   )}
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-1">
-                  <span className="text-slate-500">Spend & Unit Cost</span>
-                  <p className="font-mono-num text-base font-bold text-[#14532D]">
+                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1">
+                  <span className="text-slate-500">Spend &amp; Unit Cost</span>
+                  <p className="font-mono-num text-base font-bold text-[#064E3B]">
                     {currency}{selectedMetrics.totalPurchaseSpend.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                   </p>
                   <p className="font-mono-num text-slate-600">
@@ -366,33 +366,33 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
               </div>
 
               {selectedMetrics.supplier.contactNote && (
-                <p className="text-xs text-slate-600 bg-emerald-50/50 border border-emerald-950/10 rounded-lg px-3.5 py-2.5">
+                <p className="text-xs text-slate-700 bg-emerald-50/70 border border-emerald-200/70 rounded-lg px-3.5 py-2.5">
                   Delivery Note: {selectedMetrics.supplier.contactNote}
                 </p>
               )}
 
               {/* Supplied Products */}
               <div>
-                <h3 className="text-sm font-bold text-[#111C16] mb-2">
+                <h3 className="text-sm font-bold text-slate-900 mb-2">
                   Supplied Products ({selectedMetrics.suppliedProducts.length})
                 </h3>
                 {selectedMetrics.suppliedProducts.length === 0 ? (
-                  <p className="text-xs text-slate-500 border border-emerald-950/10 rounded-lg p-4">
+                  <p className="text-xs text-slate-500 border border-slate-200/80 rounded-lg p-4">
                     No catalog products currently assigned to this supplier name.
                   </p>
                 ) : (
-                  <div className="divide-y divide-emerald-950/10 border border-emerald-950/10 rounded-lg text-xs">
+                  <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-lg text-xs">
                     {selectedMetrics.suppliedProducts.map((p) => (
                       <div key={p.id} className="p-3 flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-[#111C16]">{p.name}</p>
+                          <p className="font-semibold text-slate-900">{p.name}</p>
                           <p className="font-mono-num text-slate-500">
                             {p.sku} · Cost {currency}{p.purchaseCost}/{p.unit}
                           </p>
                         </div>
                         <span
                           className={`font-mono-num font-semibold ${
-                            p.currentStock <= p.minStockLevel ? 'text-red-700' : 'text-[#14532D]'
+                            p.currentStock <= p.minStockLevel ? 'text-rose-700' : 'text-[#064E3B]'
                           }`}
                         >
                           {p.currentStock} {p.unit}
@@ -405,24 +405,24 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
 
               {/* Purchase History */}
               <div>
-                <h3 className="text-sm font-bold text-[#111C16] mb-2">
+                <h3 className="text-sm font-bold text-slate-900 mb-2">
                   Batch Purchase History ({selectedMetrics.purchaseHistory.length})
                 </h3>
                 {selectedMetrics.purchaseHistory.length === 0 ? (
-                  <p className="text-xs text-slate-500 border border-emerald-950/10 rounded-lg p-4">
+                  <p className="text-xs text-slate-500 border border-slate-200/80 rounded-lg p-4">
                     No restock batches recorded yet for this supplier.
                   </p>
                 ) : (
-                  <div className="divide-y divide-emerald-950/10 border border-emerald-950/10 rounded-lg text-xs">
+                  <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-lg text-xs">
                     {selectedMetrics.purchaseHistory.map((ev) => (
                       <div key={ev.batchId} className="p-3 flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-[#111C16]">{ev.productName}</p>
+                          <p className="font-semibold text-slate-900">{ev.productName}</p>
                           <p className="font-mono-num text-slate-500">
                             {ev.purchaseDate} · Batch {ev.batchNumber} · {ev.quantity} {ev.unit} @ {currency}{ev.unitCost}
                           </p>
                         </div>
-                        <span className="font-mono-num font-semibold text-[#111C16] whitespace-nowrap">
+                        <span className="font-mono-num font-semibold text-slate-900 whitespace-nowrap">
                           {currency}{ev.estimatedCost.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                         </span>
                       </div>
@@ -437,23 +437,23 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
 
       {/* Add / Edit Supplier Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30">
-          <div className="bg-white rounded-xl border border-emerald-950/15 max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-lg font-bold text-[#111C16]">
+              <h2 className="font-display text-lg font-bold text-slate-900">
                 {editing ? 'Edit Supplier' : 'Add Supplier'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1 text-slate-500 hover:text-slate-900"
+                className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+              <div className="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                 {formError}
               </div>
             )}
@@ -467,7 +467,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sName}
                     onChange={(e) => setSName(e.target.value)}
                     placeholder="e.g. GreenPasture Dairy"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -476,7 +476,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sContactPerson}
                     onChange={(e) => setSContactPerson(e.target.value)}
                     placeholder="e.g. Vikram Patel"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -485,7 +485,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sPhone}
                     onChange={(e) => setSPhone(e.target.value)}
                     placeholder="+91 98..."
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -495,7 +495,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sEmail}
                     onChange={(e) => setSEmail(e.target.value)}
                     placeholder="orders@vendor.com"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -504,7 +504,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sPaymentTerms}
                     onChange={(e) => setSPaymentTerms(e.target.value)}
                     placeholder="Net 15 Days / COD"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
                 <div>
@@ -513,19 +513,19 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     value={sAddress}
                     onChange={(e) => setSAddress(e.target.value)}
                     placeholder="Market Road, City"
-                    className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Delivery & Ordering Notes</label>
+                <label className="block text-xs font-medium text-slate-600 mb-1">Delivery &amp; Ordering Notes</label>
                 <textarea
                   rows={2}
                   value={sNote}
                   onChange={(e) => setSNote(e.target.value)}
                   placeholder="Schedule, minimum order quantity, cold-chain notes..."
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                 />
               </div>
 
@@ -533,14 +533,14 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg hover:bg-slate-50"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] disabled:opacity-50 transition-colors"
                 >
                   {submitting ? 'Saving...' : editing ? 'Save Changes' : 'Add Supplier'}
                 </button>
@@ -552,16 +552,16 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
 
       {/* Confirm Delete */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30">
-          <div className="bg-white rounded-xl border border-emerald-950/15 max-w-sm w-full p-6 shadow-xl">
-            <h2 className="font-display text-base font-bold text-[#111C16]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl">
+            <h2 className="font-display text-base font-bold text-slate-900">
               Remove {confirmDelete.name}?
             </h2>
             <p className="mt-2 text-xs text-slate-600">
               This removes the supplier directory record. Existing products and past restock batches remain preserved.
             </p>
             {deleteError && (
-              <div className="mt-3 p-2.5 rounded bg-red-50 border border-red-200 text-xs text-red-800">
+              <div className="mt-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                 {deleteError}
               </div>
             )}
@@ -570,7 +570,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                 type="button"
                 disabled={deleting}
                 onClick={() => setConfirmDelete(null)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg disabled:opacity-50"
+                className="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -590,7 +590,7 @@ export const SuppliersView: React.FC<SuppliersViewProps> = ({
                     setDeleting(false);
                   }
                 }}
-                className="px-3.5 py-2 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50"
+                className="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 rounded-lg hover:bg-rose-700 disabled:opacity-50 transition-colors"
               >
                 {deleting ? 'Removing...' : 'Remove Supplier'}
               </button>

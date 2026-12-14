@@ -359,291 +359,293 @@ function executeScopedAssistantTool(
   }
 }
 
-async function startServer(): Promise<void> {
-  const app = express();
-  app.set('trust proxy', 1);
-  app.use(express.json({ limit: '10mb' }));
-  app.use((err: unknown, _req: Request, res: Response, next: (e?: unknown) => void) => {
-    if (!err) {
-      next();
-      return;
-    }
-    const e = err as { type?: string; status?: number; message?: string };
-    if (e.type === 'entity.too.large' || e.status === 413) {
-      res.status(413).json({ error: 'Uploaded file or payload exceeds the 10MB server limit. Please use a smaller image.' });
-      return;
-    }
-    if (e instanceof SyntaxError || e.type === 'entity.parse.failed' || e.status === 400) {
-      res.status(400).json({ error: 'Invalid JSON request body.' });
-      return;
-    }
-    next(err);
-  });
-
-  app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({
-      status: 'ok',
-      service: 'TaazaOps API',
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
-      emailConfigured: Boolean(process.env.EMAIL_WEBHOOK_URL?.trim()),
+const app = express();
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '10mb' }));
+app.use((err: unknown, _req: Request, res: Response, next: (e?: unknown) => void) => {
+  if (!err) {
+    next();
+    return;
+  }
+  const e = err as { type?: string; status?: number; message?: string };
+  if (e.type === 'entity.too.large' || e.status === 413) {
+    res.status(413).json({
+      error: 'Uploaded file or payload exceeds the 10MB server limit. Please use a smaller image.',
     });
+    return;
+  }
+  if (e instanceof SyntaxError || e.type === 'entity.parse.failed' || e.status === 400) {
+    res.status(400).json({ error: 'Invalid JSON request body.' });
+    return;
+  }
+  next(err);
+});
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'TaazaOps API',
+    model: MODEL_NAME,
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    emailConfigured: Boolean(process.env.EMAIL_WEBHOOK_URL?.trim()),
   });
+});
 
-  app.post('/api/notifications/send-email', async (req: Request, res: Response) => {
-    try {
-      const { recipientEmail, shopName, alerts } = req.body as {
-        recipientEmail?: string;
-        shopName?: string;
-        alerts?: Array<{ priority?: string; title?: string; message?: string; status?: string }>;
-      };
+app.post('/api/notifications/send-email', async (req: Request, res: Response) => {
+  try {
+    const { recipientEmail, shopName, alerts } = req.body as {
+      recipientEmail?: string;
+      shopName?: string;
+      alerts?: Array<{ priority?: string; title?: string; message?: string; status?: string }>;
+    };
 
-      const webhookUrl = process.env.EMAIL_WEBHOOK_URL?.trim();
-      if (!webhookUrl) {
-        res.status(503).json({
-          emailConfigured: false,
-          error:
-            'External email delivery is not configured yet. Set EMAIL_WEBHOOK_URL in your server environment variables to enable email alert dispatch.',
-        });
-        return;
-      }
-
-      if (
-        !recipientEmail ||
-        typeof recipientEmail !== 'string' ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail.trim())
-      ) {
-        res.status(400).json({ error: 'A valid recipient email address is required.' });
-        return;
-      }
-
-      if (!Array.isArray(alerts) || alerts.length === 0) {
-        res.status(400).json({ error: 'At least one alert item is required to send an email digest.' });
-        return;
-      }
-
-      const webhookResponse = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: 'TaazaOps',
-          recipientEmail: recipientEmail.trim(),
-          shopName: typeof shopName === 'string' ? shopName.slice(0, 120) : 'TaazaOps Store',
-          sentAt: new Date().toISOString(),
-          alerts: alerts.slice(0, 25).map((a) => ({
-            priority: String(a.priority || 'medium'),
-            status: String(a.status || 'open'),
-            title: String(a.title || '').slice(0, 160),
-            message: String(a.message || '').slice(0, 400),
-          })),
-        }),
+    const webhookUrl = process.env.EMAIL_WEBHOOK_URL?.trim();
+    if (!webhookUrl) {
+      res.status(503).json({
+        emailConfigured: false,
+        error:
+          'External email delivery is not configured yet. Set EMAIL_WEBHOOK_URL in your server environment variables to enable email alert dispatch.',
       });
-
-      if (!webhookResponse.ok) {
-        const text = await webhookResponse.text().catch(() => '');
-        res.status(502).json({
-          emailConfigured: true,
-          error: `Email webhook returned HTTP ${webhookResponse.status}${text ? `: ${text.slice(0, 160)}` : ''}`,
-        });
-        return;
-      }
-
-      res.json({
-        ok: true,
-        emailConfigured: true,
-        sentCount: Math.min(25, alerts.length),
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to dispatch email notification.';
-      res.status(500).json({ error: message });
+      return;
     }
-  });
 
-  app.post('/api/ai/assistant', async (req: Request, res: Response) => {
-    try {
-      const { messages, businessContext, imageBase64, imageMimeType } = req.body as {
-        messages?: Array<{ role: string; content: string }>;
-        businessContext?: Record<string, unknown>;
-        imageBase64?: string;
-        imageMimeType?: string;
+    if (
+      !recipientEmail ||
+      typeof recipientEmail !== 'string' ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail.trim())
+    ) {
+      res.status(400).json({ error: 'A valid recipient email address is required.' });
+      return;
+    }
+
+    if (!Array.isArray(alerts) || alerts.length === 0) {
+      res.status(400).json({ error: 'At least one alert item is required to send an email digest.' });
+      return;
+    }
+
+    const webhookResponse = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'TaazaOps',
+        recipientEmail: recipientEmail.trim(),
+        shopName: typeof shopName === 'string' ? shopName.slice(0, 120) : 'TaazaOps Store',
+        sentAt: new Date().toISOString(),
+        alerts: alerts.slice(0, 25).map((a) => ({
+          priority: String(a.priority || 'medium'),
+          status: String(a.status || 'open'),
+          title: String(a.title || '').slice(0, 160),
+          message: String(a.message || '').slice(0, 400),
+        })),
+      }),
+    });
+
+    if (!webhookResponse.ok) {
+      const text = await webhookResponse.text().catch(() => '');
+      res.status(502).json({
+        emailConfigured: true,
+        error: `Email webhook returned HTTP ${webhookResponse.status}${text ? `: ${text.slice(0, 160)}` : ''}`,
+      });
+      return;
+    }
+
+    res.json({
+      ok: true,
+      emailConfigured: true,
+      sentCount: Math.min(25, alerts.length),
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Failed to dispatch email notification.';
+    res.status(500).json({ error: message });
+  }
+});
+
+app.post('/api/ai/assistant', async (req: Request, res: Response) => {
+  try {
+    const { messages, businessContext, imageBase64, imageMimeType } = req.body as {
+      messages?: Array<{ role: string; content: string }>;
+      businessContext?: Record<string, unknown>;
+      imageBase64?: string;
+      imageMimeType?: string;
+    };
+
+    if (!Array.isArray(messages) || messages.length === 0) {
+      res.status(400).json({ error: 'Conversation messages array is required.' });
+      return;
+    }
+    if (!businessContext || typeof businessContext !== 'object') {
+      res.status(400).json({ error: 'Business context payload is required.' });
+      return;
+    }
+
+    const allowedImageMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+    let imagePart: { inlineData: { mimeType: string; data: string } } | null = null;
+    if (imageBase64 && typeof imageBase64 === 'string' && imageBase64.trim().length > 0) {
+      if (!imageMimeType || !allowedImageMimes.has(imageMimeType)) {
+        res.status(400).json({
+          error: 'Unsupported assistant image format. Upload JPG, PNG, or WEBP.',
+        });
+        return;
+      }
+      const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
+      if (cleanBase64.length > 9_500_000) {
+        res.status(413).json({
+          error: 'Attached image exceeds 7MB limit. Please upload a smaller photo.',
+        });
+        return;
+      }
+      imagePart = {
+        inlineData: {
+          mimeType: imageMimeType,
+          data: cleanBase64,
+        },
       };
+    }
 
-      if (!Array.isArray(messages) || messages.length === 0) {
-        res.status(400).json({ error: 'Conversation messages array is required.' });
-        return;
-      }
-      if (!businessContext || typeof businessContext !== 'object') {
-        res.status(400).json({ error: 'Business context payload is required.' });
-        return;
-      }
+    const rawSanitized: Content[] = messages
+      .slice(-12)
+      .filter((m) => m && typeof m.content === 'string' && m.content.trim().length > 0)
+      .map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content.slice(0, 4000) }],
+      }));
 
-      const allowedImageMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-      let imagePart: { inlineData: { mimeType: string; data: string } } | null = null;
-      if (imageBase64 && typeof imageBase64 === 'string' && imageBase64.trim().length > 0) {
-        if (!imageMimeType || !allowedImageMimes.has(imageMimeType)) {
-          res.status(400).json({
-            error: 'Unsupported assistant image format. Upload JPG, PNG, or WEBP.',
-          });
-          return;
-        }
-        const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-        if (cleanBase64.length > 9_500_000) {
-          res.status(413).json({
-            error: 'Attached image exceeds 7MB limit. Please upload a smaller photo.',
-          });
-          return;
-        }
-        imagePart = {
-          inlineData: {
-            mimeType: imageMimeType,
-            data: cleanBase64,
-          },
-        };
-      }
+    // Gemini chat histories must start with a 'user' turn
+    const firstUserIdx = rawSanitized.findIndex((m) => m.role === 'user');
+    const sanitizedMessages = firstUserIdx >= 0 ? rawSanitized.slice(firstUserIdx) : [];
 
-      const rawSanitized: Content[] = messages
-        .slice(-12)
-        .filter((m) => m && typeof m.content === 'string' && m.content.trim().length > 0)
-        .map((m) => ({
-          role: m.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: m.content.slice(0, 4000) }],
-        }));
+    if (sanitizedMessages.length === 0) {
+      res.status(400).json({ error: 'At least one non-empty user message is required.' });
+      return;
+    }
 
-      // Gemini chat histories must start with a 'user' turn
-      const firstUserIdx = rawSanitized.findIndex((m) => m.role === 'user');
-      const sanitizedMessages = firstUserIdx >= 0 ? rawSanitized.slice(firstUserIdx) : [];
-
-      if (sanitizedMessages.length === 0) {
-        res.status(400).json({ error: 'At least one non-empty user message is required.' });
-        return;
-      }
-
-      if (imagePart) {
-        for (let i = sanitizedMessages.length - 1; i >= 0; i -= 1) {
-          if (sanitizedMessages[i].role === 'user') {
-            const prevParts = sanitizedMessages[i].parts || [];
-            sanitizedMessages[i] = {
-              role: 'user',
-              parts: [imagePart, ...prevParts],
-            };
-            break;
-          }
-        }
-      }
-
-      const ai = getGeminiClient();
-      const bizMeta = (businessContext.business as Record<string, unknown>) || {};
-
-      const systemInstruction = [
-        'You are "TaazaOps AI Assistant", an operations analyst for a retail shop or grocery store.',
-        `Currently authorized shop workspace: "${String(bizMeta.name || 'Shop')}" (Currency: ${String(bizMeta.currency || '₹')}, Demo Data: ${Boolean(bizMeta.isDemoData)}).`,
-        'You do NOT have unrestricted database access. Use the authorized read-only backend functions provided to retrieve the product catalog/batches, inventory issues, sales period comparisons, report summaries, combo recommendations/basket patterns, and supplier data for this shop.',
-        'If the user attaches a photo (product label, shelf photo, damaged item, or receipt), analyze ONLY what is clearly visible and cross-check it with the authorized shop catalog tools when helpful; never invent illegible dates or numbers.',
-        'CRITICAL RULES:',
-        '1. Always call the appropriate authorized function(s) before answering questions about products, stock, batches, expiry, sales periods, combos, suppliers, or reports. Use search_product_catalog for specific product or category lookups.',
-        '2. NEVER invent, estimate, or extrapolate sales figures, stock quantities, expiry dates, batch numbers, lift values, or profit amounts.',
-        '3. If a period has 0 sales or missing comparison data (e.g., revenueDeltaPct is null), explicitly report that there is insufficient prior-period data instead of guessing.',
-        '4. Distinguish gross profit from net profit (the platform tracks gross profit: revenue minus product purchase cost; operating overhead is not tracked).',
-        '5. You CANNOT directly modify inventory, record sales, or approve combo offers. Remind the owner to review and confirm actions in the relevant TaazaOps screen.',
-        '6. Keep responses clear, structured, plain-language, and cite exact product names, batch numbers, and metrics returned by the functions.',
-      ].join('\n');
-
-      const tools = [{ functionDeclarations: ASSISTANT_FUNCTION_DECLARATIONS }];
-      const contents: Content[] = [...sanitizedMessages];
-      const toolsUsedSet = new Set<string>();
-
-      let finalReply = '';
-      for (let round = 0; round < 4; round += 1) {
-        const response = await withGeminiRetry(() =>
-          ai.models.generateContent({
-            model: MODEL_NAME,
-            contents,
-            config: {
-              systemInstruction,
-              tools,
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            },
-          })
-        );
-
-        const functionCalls = response.functionCalls;
-        const previousContent = response.candidates?.[0]?.content;
-
-        if (!functionCalls || functionCalls.length === 0) {
-          finalReply = (response.text ?? '').trim();
+    if (imagePart) {
+      for (let i = sanitizedMessages.length - 1; i >= 0; i -= 1) {
+        if (sanitizedMessages[i].role === 'user') {
+          const prevParts = sanitizedMessages[i].parts || [];
+          sanitizedMessages[i] = {
+            role: 'user',
+            parts: [imagePart, ...prevParts],
+          };
           break;
         }
-
-        if (previousContent) {
-          contents.push(previousContent);
-        }
-
-        const functionResponseParts = functionCalls.map((fc) => {
-          const toolName = fc.name || 'unknown';
-          toolsUsedSet.add(toolName);
-          const result = executeScopedAssistantTool(
-            toolName,
-            (fc.args as Record<string, unknown>) || {},
-            businessContext
-          );
-          return {
-            functionResponse: {
-              id: fc.id,
-              name: toolName,
-              response: result,
-            },
-          };
-        });
-
-        contents.push({
-          role: 'user',
-          parts: functionResponseParts,
-        });
       }
-
-      if (!finalReply) {
-        // Fallback synthesis call if model ended on tool calls
-        const fallbackResp = await withGeminiRetry(() =>
-          ai.models.generateContent({
-            model: MODEL_NAME,
-            contents,
-            config: {
-              systemInstruction,
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            },
-          })
-        );
-        finalReply = (fallbackResp.text ?? '').trim();
-      }
-
-      if (!finalReply) {
-        res.status(502).json({ error: 'Gemini returned an empty response.' });
-        return;
-      }
-
-      res.json({
-        reply: finalReply,
-        toolsUsed: Array.from(toolsUsedSet),
-      });
-    } catch (error) {
-      handleGeminiError(res, error);
     }
-  });
 
-  app.post('/api/ai/insights', async (req: Request, res: Response) => {
-    try {
-      const { businessContext } = req.body as { businessContext?: Record<string, unknown> };
-      if (!businessContext || typeof businessContext !== 'object') {
-        res.status(400).json({ error: 'Business context payload is required.' });
-        return;
-      }
+    const ai = getGeminiClient();
+    const bizMeta = (businessContext.business as Record<string, unknown>) || {};
 
-      const ai = getGeminiClient();
-      const contextJson = JSON.stringify(businessContext).slice(0, 50000);
+    const systemInstruction = [
+      'You are "TaazaOps AI Assistant", an operations analyst for a retail shop or grocery store.',
+      `Currently authorized shop workspace: "${String(bizMeta.name || 'Shop')}" (Currency: ${String(bizMeta.currency || '₹')}, Demo Data: ${Boolean(bizMeta.isDemoData)}).`,
+      'You do NOT have unrestricted database access. Use the authorized read-only backend functions provided to retrieve the product catalog/batches, inventory issues, sales period comparisons, report summaries, combo recommendations/basket patterns, and supplier data for this shop.',
+      'If the user attaches a photo (product label, shelf photo, damaged item, or receipt), analyze ONLY what is clearly visible and cross-check it with the authorized shop catalog tools when helpful; never invent illegible dates or numbers.',
+      'CRITICAL RULES:',
+      '1. Always call the appropriate authorized function(s) before answering questions about products, stock, batches, expiry, sales periods, combos, suppliers, or reports. Use search_product_catalog for specific product or category lookups.',
+      '2. NEVER invent, estimate, or extrapolate sales figures, stock quantities, expiry dates, batch numbers, lift values, or profit amounts.',
+      '3. If a period has 0 sales or missing comparison data (e.g., revenueDeltaPct is null), explicitly report that there is insufficient prior-period data instead of guessing.',
+      '4. Distinguish gross profit from net profit (the platform tracks gross profit: revenue minus product purchase cost; operating overhead is not tracked).',
+      '5. You CANNOT directly modify inventory, record sales, or approve combo offers. Remind the owner to review and confirm actions in the relevant TaazaOps screen.',
+      '6. Keep responses clear, structured, plain-language, and cite exact product names, batch numbers, and metrics returned by the functions.',
+    ].join('\n');
 
+    const tools = [{ functionDeclarations: ASSISTANT_FUNCTION_DECLARATIONS }];
+    const contents: Content[] = [...sanitizedMessages];
+    const toolsUsedSet = new Set<string>();
+
+    let finalReply = '';
+    for (let round = 0; round < 4; round += 1) {
       const response = await withGeminiRetry(() =>
         ai.models.generateContent({
           model: MODEL_NAME,
-          contents: `Analyze this shop snapshot and produce 3 to 4 concise daily operational insights strictly grounded in the numbers provided:\n\n${contextJson}`,
+          contents,
+          config: {
+            systemInstruction,
+            tools,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          },
+        })
+      );
+
+      const functionCalls = response.functionCalls;
+      const previousContent = response.candidates?.[0]?.content;
+
+      if (!functionCalls || functionCalls.length === 0) {
+        finalReply = (response.text ?? '').trim();
+        break;
+      }
+
+      if (previousContent) {
+        contents.push(previousContent);
+      }
+
+      const functionResponseParts = functionCalls.map((fc) => {
+        const toolName = fc.name || 'unknown';
+        toolsUsedSet.add(toolName);
+        const result = executeScopedAssistantTool(
+          toolName,
+          (fc.args as Record<string, unknown>) || {},
+          businessContext
+        );
+        return {
+          functionResponse: {
+            id: fc.id,
+            name: toolName,
+            response: result,
+          },
+        };
+      });
+
+      contents.push({
+        role: 'user',
+        parts: functionResponseParts,
+      });
+    }
+
+    if (!finalReply) {
+      // Fallback synthesis call if model ended on tool calls
+      const fallbackResp = await withGeminiRetry(() =>
+        ai.models.generateContent({
+          model: MODEL_NAME,
+          contents,
+          config: {
+            systemInstruction,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          },
+        })
+      );
+      finalReply = (fallbackResp.text ?? '').trim();
+    }
+
+    if (!finalReply) {
+      res.status(502).json({ error: 'Gemini returned an empty response.' });
+      return;
+    }
+
+    res.json({
+      reply: finalReply,
+      toolsUsed: Array.from(toolsUsedSet),
+    });
+  } catch (error) {
+    handleGeminiError(res, error);
+  }
+});
+
+app.post('/api/ai/insights', async (req: Request, res: Response) => {
+  try {
+    const { businessContext } = req.body as { businessContext?: Record<string, unknown> };
+    if (!businessContext || typeof businessContext !== 'object') {
+      res.status(400).json({ error: 'Business context payload is required.' });
+      return;
+    }
+
+    const ai = getGeminiClient();
+    const contextJson = JSON.stringify(businessContext).slice(0, 50000);
+
+    const response = await withGeminiRetry(() =>
+      ai.models.generateContent({
+        model: MODEL_NAME,
+        contents: `Analyze this shop snapshot and produce 3 to 4 concise daily operational insights strictly grounded in the numbers provided:\n\n${contextJson}`,
         config: {
           systemInstruction:
             'You are TaazaOps Daily Briefing Analyst. Produce factual, short operational insights grounded strictly in the provided JSON. Never invent numbers. Distinguish gross profit from net profit.',
@@ -672,48 +674,48 @@ async function startServer(): Promise<void> {
           },
         },
       })
-      );
+    );
 
-      const parsed = parseGeminiJson(response.text);
-      res.json(parsed);
-    } catch (error) {
-      handleGeminiError(res, error);
+    const parsed = parseGeminiJson(response.text);
+    res.json(parsed);
+  } catch (error) {
+    handleGeminiError(res, error);
+  }
+});
+
+app.post('/api/ai/parse-invoice', async (req: Request, res: Response) => {
+  try {
+    const { imageBase64, mimeType } = req.body as { imageBase64?: string; mimeType?: string };
+    const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
+
+    if (!imageBase64 || typeof imageBase64 !== 'string') {
+      res.status(400).json({ error: 'Base64 file content is required.' });
+      return;
     }
-  });
+    if (!mimeType || !allowedMimes.has(mimeType)) {
+      res.status(400).json({ error: 'Unsupported file format. Please upload PNG, JPG, WEBP, or PDF.' });
+      return;
+    }
 
-  app.post('/api/ai/parse-invoice', async (req: Request, res: Response) => {
-    try {
-      const { imageBase64, mimeType } = req.body as { imageBase64?: string; mimeType?: string };
-      const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
+    const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
+    const ai = getGeminiClient();
 
-      if (!imageBase64 || typeof imageBase64 !== 'string') {
-        res.status(400).json({ error: 'Base64 file content is required.' });
-        return;
-      }
-      if (!mimeType || !allowedMimes.has(mimeType)) {
-        res.status(400).json({ error: 'Unsupported file format. Please upload PNG, JPG, WEBP, or PDF.' });
-        return;
-      }
-
-      const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-      const ai = getGeminiClient();
-
-      const response = await withGeminiRetry(() =>
-        ai.models.generateContent({
-          model: MODEL_NAME,
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: cleanBase64,
-                },
+    const response = await withGeminiRetry(() =>
+      ai.models.generateContent({
+        model: MODEL_NAME,
+        contents: {
+          parts: [
+            {
+              inlineData: {
+                mimeType,
+                data: cleanBase64,
               },
-              {
-                text: 'Extract supplier invoice details and line items for human verification. Only extract values clearly visible in the document; if a field is illegible or absent, leave it empty or 0 and mention it in confidenceNote.',
-              },
-            ],
-          },
+            },
+            {
+              text: 'Extract supplier invoice details and line items for human verification. Only extract values clearly visible in the document; if a field is illegible or absent, leave it empty or 0 and mention it in confidenceNote.',
+            },
+          ],
+        },
         config: {
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           responseMimeType: 'application/json',
@@ -745,56 +747,56 @@ async function startServer(): Promise<void> {
           },
         },
       })
-      );
+    );
 
-      const parsed = parseGeminiJson(response.text);
-      res.json(parsed);
-    } catch (error) {
-      handleGeminiError(res, error);
+    const parsed = parseGeminiJson(response.text);
+    res.json(parsed);
+  } catch (error) {
+    handleGeminiError(res, error);
+  }
+});
+
+app.post('/api/ai/scan-product', async (req: Request, res: Response) => {
+  try {
+    const { imageBase64, mimeType } = req.body as { imageBase64?: string; mimeType?: string };
+    const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+    if (!imageBase64 || typeof imageBase64 !== 'string') {
+      res.status(400).json({ error: 'Base64 product image content is required.' });
+      return;
     }
-  });
+    if (!mimeType || !allowedMimes.has(mimeType)) {
+      res.status(400).json({
+        error: 'Unsupported product image format. Please capture or upload JPG, PNG, or WEBP.',
+      });
+      return;
+    }
 
-  app.post('/api/ai/scan-product', async (req: Request, res: Response) => {
-    try {
-      const { imageBase64, mimeType } = req.body as { imageBase64?: string; mimeType?: string };
-      const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+    const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
+    const ai = getGeminiClient();
 
-      if (!imageBase64 || typeof imageBase64 !== 'string') {
-        res.status(400).json({ error: 'Base64 product image content is required.' });
-        return;
-      }
-      if (!mimeType || !allowedMimes.has(mimeType)) {
-        res.status(400).json({
-          error: 'Unsupported product image format. Please capture or upload JPG, PNG, or WEBP.',
-        });
-        return;
-      }
-
-      const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-      const ai = getGeminiClient();
-
-      const response = await withGeminiRetry(() =>
-        ai.models.generateContent({
-          model: MODEL_NAME,
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: cleanBase64,
-                },
+    const response = await withGeminiRetry(() =>
+      ai.models.generateContent({
+        model: MODEL_NAME,
+        contents: {
+          parts: [
+            {
+              inlineData: {
+                mimeType,
+                data: cleanBase64,
               },
-              {
-                text: [
-                  'Inspect this retail grocery product photo for inventory onboarding and safety screening.',
-                  'Extract ONLY readable information clearly visible on the packaging or label:',
-                  '- productName, brand, category, packageSizeOrQty (e.g. "500g", "1L"), suggested unit (e.g. "packs", "bottles", "bags"), batchNumber, manufacturingDate (YYYY-MM-DD if possible), expiryDate (YYYY-MM-DD if possible), and barcode digits if visible.',
-                  '- NEVER invent, guess, or fabricate unreadable dates, batch codes, weights, or barcodes. Leave unreadable fields as empty strings "" and list their names in uncertainFields.',
-                  '- Inspect the packaging visually for physical damage (dents, tears, leaks, moisture stains, broken seal, bloating/swelling, or mold). Set damageObserved=true if any concern is visible, and provide a cautious damageWarning instructing human staff to physically inspect the item—NEVER declare an item safe or unsafe as a final verdict.',
-                ].join('\n'),
-              },
-            ],
-          },
+            },
+            {
+              text: [
+                'Inspect this retail grocery product photo for inventory onboarding and safety screening.',
+                'Extract ONLY readable information clearly visible on the packaging or label:',
+                '- productName, brand, category, packageSizeOrQty (e.g. "500g", "1L"), suggested unit (e.g. "packs", "bottles", "bags"), batchNumber, manufacturingDate (YYYY-MM-DD if possible), expiryDate (YYYY-MM-DD if possible), and barcode digits if visible.',
+                '- NEVER invent, guess, or fabricate unreadable dates, batch codes, weights, or barcodes. Leave unreadable fields as empty strings "" and list their names in uncertainFields.',
+                '- Inspect the packaging visually for physical damage (dents, tears, leaks, moisture stains, broken seal, bloating/swelling, or mold). Set damageObserved=true if any concern is visible, and provide a cautious damageWarning instructing human staff to physically inspect the item—NEVER declare an item safe or unsafe as a final verdict.',
+              ].join('\n'),
+            },
+          ],
+        },
         config: {
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           responseMimeType: 'application/json',
@@ -836,15 +838,16 @@ async function startServer(): Promise<void> {
           },
         },
       })
-      );
+    );
 
-      const parsed = parseGeminiJson(response.text);
-      res.json(parsed);
-    } catch (error) {
-      handleGeminiError(res, error);
-    }
-  });
+    const parsed = parseGeminiJson(response.text);
+    res.json(parsed);
+  } catch (error) {
+    handleGeminiError(res, error);
+  }
+});
 
+async function startLocalServer(): Promise<void> {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -870,7 +873,14 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start TaazaOps server:', err);
-  process.exit(1);
-});
+const isVercelRuntime = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+
+if (!isVercelRuntime) {
+  startLocalServer().catch((err) => {
+    console.error('Failed to start TaazaOps server:', err);
+    process.exit(1);
+  });
+}
+
+export { app };
+export default app;

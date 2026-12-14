@@ -377,20 +377,22 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
-      <div className="bg-white rounded-xl border border-emerald-950/15 max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-xl">
-        <div className="px-6 py-4 border-b border-emerald-950/10 flex items-center justify-between gap-3 sticky top-0 bg-white z-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+      <div className="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 sticky top-0 bg-white z-10">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#14532D]" />
-            <h2 className="font-display text-lg font-bold text-[#111C16]">
-              Gemini Vision Product & Label Scanner
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-[#059669]" />
+            </div>
+            <h2 className="font-display text-lg font-bold text-slate-900">
+              Gemini Vision Product &amp; Label Scanner
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close product vision scanner"
-            className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100"
+            className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -407,7 +409,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                 type="button"
                 onClick={handleScanSample}
                 disabled={analyzing}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#14532D] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#064E3B] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 disabled:opacity-50 whitespace-nowrap transition-colors"
               >
                 <ImageIcon className="w-3.5 h-3.5" />
                 Scan Sample Tea Packet
@@ -416,12 +418,12 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                 type="button"
                 onClick={cameraActive ? stopCamera : startCamera}
                 disabled={analyzing}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-emerald-950/15 rounded-lg hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap transition-colors"
               >
                 {cameraActive ? <CameraOff className="w-3.5 h-3.5" /> : <Camera className="w-3.5 h-3.5" />}
                 {cameraActive ? 'Close Camera' : 'Use Camera'}
               </button>
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] cursor-pointer whitespace-nowrap">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] cursor-pointer whitespace-nowrap shadow-xs transition-colors">
                 <Upload className="w-3.5 h-3.5" />
                 Upload Photo
                 <input
@@ -440,7 +442,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
             </div>
           )}
           {scanError && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
               {scanError}
             </div>
           )}
@@ -448,24 +450,24 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left: Camera or Image Preview */}
             <div className="lg:col-span-5">
-              <div className="border border-emerald-950/15 rounded-xl bg-[#F6FAF7] overflow-hidden min-h-[260px] flex flex-col justify-center">
+              <div className="border border-slate-200 rounded-xl bg-slate-50 overflow-hidden min-h-[260px] flex flex-col justify-center">
                 {cameraActive ? (
                   <div>
                     <video
                       ref={videoRef}
                       muted
                       playsInline
-                      className="w-full h-64 object-cover bg-black"
+                      className="w-full h-64 object-cover bg-slate-950"
                     />
-                    <div className="p-3 bg-white border-t border-emerald-950/10 flex items-center justify-between gap-2">
+                    <div className="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
                       <span className="text-xs text-slate-600">Hold label clearly in frame</span>
                       <button
                         type="button"
                         onClick={captureCameraFrame}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534]"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors"
                       >
                         <Camera className="w-3.5 h-3.5" />
-                        Capture & Analyze
+                        Capture &amp; Analyze
                       </button>
                     </div>
                   </div>
@@ -478,8 +480,8 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                   />
                 ) : (
                   <div className="p-6 text-center space-y-2">
-                    <ImageIcon className="w-8 h-8 text-emerald-800/60 mx-auto" />
-                    <p className="text-xs font-semibold text-[#111C16]">
+                    <ImageIcon className="w-8 h-8 text-slate-400 mx-auto" />
+                    <p className="text-xs font-semibold text-slate-900">
                       No product image selected
                     </p>
                     <p className="text-xs text-slate-500">
@@ -494,8 +496,8 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
             <div className="lg:col-span-7">
               {analyzing ? (
                 <div className="space-y-3 py-8">
-                  <div className="h-6 w-52 bg-emerald-100/70 rounded animate-pulse" />
-                  <div className="h-44 bg-emerald-50 rounded-xl animate-pulse" />
+                  <div className="h-6 w-52 bg-slate-200/70 rounded animate-pulse" />
+                  <div className="h-44 bg-slate-100 rounded-xl animate-pulse" />
                 </div>
               ) : scanResult ? (
                 <form onSubmit={handleSaveReviewed} className="space-y-4 text-sm">
@@ -517,9 +519,9 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
 
                   {/* Damage Inspection Warning */}
                   {scanResult.damageObserved ? (
-                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-900 space-y-2">
+                    <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-2">
                       <p className="font-semibold flex items-center gap-1.5">
-                        <ShieldAlert className="w-4 h-4 text-red-700 shrink-0" />
+                        <ShieldAlert className="w-4 h-4 text-rose-700 shrink-0" />
                         Packaging Damage Warning (Human Inspection Required)
                       </p>
                       <p>{scanResult.damageWarning}</p>
@@ -528,7 +530,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                           type="checkbox"
                           checked={damageInspectedAck}
                           onChange={(e) => setDamageInspectedAck(e.target.checked)}
-                          className="mt-0.5"
+                          className="mt-0.5 accent-[#064E3B]"
                         />
                         <span>
                           I have physically inspected the seal and packaging condition and verified it is fit to log.
@@ -545,21 +547,21 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                   )}
 
                   {saveError && (
-                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+                    <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                       {saveError}
                     </div>
                   )}
 
                   {/* Existing Match Selector */}
                   {matchedProductId && (
-                    <div className="flex items-center gap-2 p-2 bg-[#F6FAF7] border border-emerald-950/10 rounded-lg text-xs">
+                    <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200/70 rounded-lg text-xs">
                       <button
                         type="button"
                         onClick={() => setSaveMode('batch')}
-                        className={`px-3 py-1.5 rounded-md font-medium ${
+                        className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
                           saveMode === 'batch'
-                            ? 'bg-white text-[#14532D] shadow-xs'
-                            : 'text-slate-600'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Add Batch to Matched Product
@@ -567,10 +569,10 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setSaveMode('new')}
-                        className={`px-3 py-1.5 rounded-md font-medium ${
+                        className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
                           saveMode === 'new'
-                            ? 'bg-white text-[#14532D] shadow-xs'
-                            : 'text-slate-600'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
                         Create New Product Entry
@@ -586,7 +588,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                       <select
                         value={matchedProductId}
                         onChange={(e) => setMatchedProductId(e.target.value)}
-                        className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg bg-white text-xs font-semibold"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white text-xs font-semibold focus:outline-none focus:border-[#064E3B]"
                       >
                         {products.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -606,7 +608,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             required
                             value={productName}
                             onChange={(e) => setProductName(e.target.value)}
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -615,7 +617,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             value={brand}
                             onChange={(e) => setBrand(e.target.value)}
                             placeholder="Optional brand"
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -624,7 +626,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             required
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -633,7 +635,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             value={packageSize}
                             onChange={(e) => setPackageSize(e.target.value)}
                             placeholder="e.g. 500g, 1L"
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -642,7 +644,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             required
                             value={sku}
                             onChange={(e) => setSku(e.target.value)}
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -651,7 +653,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             value={barcode}
                             onChange={(e) => setBarcode(e.target.value)}
                             placeholder="If visible on pack"
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                         </div>
                         <div>
@@ -662,7 +664,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                             value={supplier}
                             onChange={(e) => setSupplier(e.target.value)}
                             placeholder="Supplier name"
-                            className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                           />
                           <datalist id="vision-suppliers-list">
                             {suppliers.map((s) => (
@@ -682,7 +684,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                               step="0.01"
                               value={purchaseCost}
                               onChange={(e) => setPurchaseCost(e.target.value)}
-                              className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                             />
                           </div>
                           <div>
@@ -696,7 +698,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                               step="0.01"
                               value={sellingPrice}
                               onChange={(e) => setSellingPrice(e.target.value)}
-                              className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                             />
                           </div>
                         </div>
@@ -709,7 +711,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                         required
                         value={batchNumber}
                         onChange={(e) => setBatchNumber(e.target.value)}
-                        className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -721,7 +723,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                           min="1"
                           value={stockQty}
                           onChange={(e) => setStockQty(e.target.value)}
-                          className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                         />
                       </div>
                       <div>
@@ -729,7 +731,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                         <input
                           value={unit}
                           onChange={(e) => setUnit(e.target.value)}
-                          className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg text-sm"
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#064E3B]"
                         />
                       </div>
                     </div>
@@ -741,7 +743,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                         type="date"
                         value={mfgDate}
                         onChange={(e) => setMfgDate(e.target.value)}
-                        className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                       />
                     </div>
                     <div>
@@ -752,7 +754,7 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                         type="date"
                         value={expiryDate}
                         onChange={(e) => setExpiryDate(e.target.value)}
-                        className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num text-sm"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num text-sm focus:outline-none focus:border-[#064E3B]"
                       />
                     </div>
                   </div>
@@ -761,14 +763,14 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg hover:bg-slate-50"
+                      className="px-4 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={saving}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] disabled:opacity-50 transition-colors"
                     >
                       {saving
                         ? 'Saving...'
@@ -779,9 +781,9 @@ export const ProductVisionModal: React.FC<ProductVisionModalProps> = ({
                   </div>
                 </form>
               ) : (
-                <div className="h-full min-h-[260px] flex items-center justify-center p-6 text-center border border-emerald-950/10 rounded-xl">
+                <div className="h-full min-h-[260px] flex items-center justify-center p-6 text-center border border-slate-200/80 rounded-xl">
                   <div className="max-w-sm space-y-1.5">
-                    <p className="text-sm font-semibold text-[#111C16]">
+                    <p className="text-sm font-semibold text-slate-900">
                       Editable Review Before Saving
                     </p>
                     <p className="text-xs text-slate-500">

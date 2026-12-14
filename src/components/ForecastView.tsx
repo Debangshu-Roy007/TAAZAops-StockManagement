@@ -35,19 +35,19 @@ export const ForecastView: React.FC<ForecastViewProps> = ({ snapshot }) => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-          AI Demand Forecasting & Restock Plan
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          AI Demand Forecasting &amp; Restock Plan
         </h1>
-        <p className="mt-0.5 text-sm text-slate-600">
+        <p className="mt-0.5 text-sm text-slate-500">
           Transparent weighted moving-average projections computed from recorded sale transactions. Never invents missing history.
         </p>
       </div>
 
       {/* Chart */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl p-5">
+      <div className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="font-display text-base font-bold text-[#111C16]">
+            <h2 className="font-display text-base font-bold text-slate-900">
               Historical 30-Day Sales vs Projected 14-Day Demand
             </h2>
             <p className="text-xs text-slate-500">
@@ -58,28 +58,33 @@ export const ForecastView: React.FC<ForecastViewProps> = ({ snapshot }) => {
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5EFE8" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
               <Tooltip
                 contentStyle={{
+                  backgroundColor: '#0F172A',
+                  border: '1px solid #1E293B',
                   borderRadius: '10px',
-                  border: '1px solid #D1E7D8',
+                  color: '#F8FAFC',
                   fontSize: '12px',
+                  boxShadow: '0 10px 25px -5px rgb(15 23 42 / 0.35)',
                 }}
+                itemStyle={{ color: '#F8FAFC' }}
+                labelStyle={{ color: '#94A3B8', fontWeight: 600 }}
               />
-              <Bar dataKey="historical30d" name="Actual Sold (30d)" fill="#86EFAC" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="predicted14d" name="Forecast (Next 14d)" fill="#14532D" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="historical30d" name="Actual Sold (30d)" fill="#6EE7B7" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="predicted14d" name="Forecast (Next 14d)" fill="#064E3B" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Forecast Table */}
-      <div className="bg-white border border-emerald-950/10 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200/80 rounded-xl shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-[#F6FAF7] border-b border-emerald-950/10 text-xs font-semibold text-slate-600">
+            <thead className="bg-slate-50 border-b border-slate-200/80 text-xs font-semibold text-slate-600">
               <tr>
                 <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4 text-right">Historical (30d / 7d)</th>
@@ -89,24 +94,24 @@ export const ForecastView: React.FC<ForecastViewProps> = ({ snapshot }) => {
                 <th className="py-3 px-4">Explanation</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-emerald-950/10 text-sm">
+            <tbody className="divide-y divide-slate-200/80 text-sm">
               {forecasts.map((f) => (
-                <tr key={f.product.id} className="hover:bg-emerald-50/25">
+                <tr key={f.product.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-3 px-4">
-                    <p className="font-semibold text-[#111C16]">{f.product.name}</p>
+                    <p className="font-semibold text-slate-900">{f.product.name}</p>
                     <p className="text-xs font-mono-num text-slate-500">
                       On hand: {f.product.currentStock} {f.product.unit} · Min {f.product.minStockLevel}
                     </p>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono-num text-xs">
+                  <td className="py-3 px-4 text-right font-mono-num text-xs text-slate-700">
                     {f.historicalUnits30d} / {f.recent7dUnits} {f.product.unit}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-[#14532D]">
+                  <td className="py-3 px-4 text-right font-mono-num text-xs font-semibold text-[#064E3B]">
                     {f.predicted7dDemand !== null
                       ? `${f.predicted7dDemand} / ${f.predicted14dDemand} ${f.product.unit}`
                       : 'Insufficient sales history'}
                     {f.isDemoBaseline && (
-                      <span className="block text-[11px] font-normal text-amber-700">
+                      <span className="block text-[11px] font-normal text-amber-600">
                         Demo sample baseline
                       </span>
                     )}
@@ -115,10 +120,10 @@ export const ForecastView: React.FC<ForecastViewProps> = ({ snapshot }) => {
                     <span
                       className={`font-semibold ${
                         f.confidence === 'high'
-                          ? 'text-emerald-800'
+                          ? 'text-[#059669]'
                           : f.confidence === 'medium'
                             ? 'text-slate-700'
-                            : 'text-amber-700'
+                            : 'text-amber-600'
                       }`}
                     >
                       {f.confidence === 'insufficient' ? 'Insufficient history' : f.confidence}
@@ -126,11 +131,11 @@ export const ForecastView: React.FC<ForecastViewProps> = ({ snapshot }) => {
                   </td>
                   <td className="py-3 px-4 text-right font-mono-num text-xs font-bold">
                     {f.suggestedRestockQty > 0 ? (
-                      <span className="text-amber-700">
+                      <span className="text-amber-600">
                         +{f.suggestedRestockQty} {f.product.unit}
                       </span>
                     ) : (
-                      <span className="text-emerald-800">Stock sufficient</span>
+                      <span className="text-[#059669]">Stock sufficient</span>
                     )}
                   </td>
                   <td className="py-3 px-4 text-xs text-slate-600 max-w-md">

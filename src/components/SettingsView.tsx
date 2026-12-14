@@ -149,10 +149,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-          Store Settings & Workspace Configuration
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          Store Settings &amp; Workspace Configuration
         </h1>
-        <p className="mt-0.5 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-500">
           Configure expiry alert windows, slow-moving thresholds, multi-shop locations, and cloud sync.
         </p>
       </div>
@@ -161,10 +161,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* Left: Thresholds & Store Form */}
         <form
           onSubmit={handleSave}
-          className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-xl p-6 space-y-4 text-sm"
+          className="lg:col-span-7 bg-white border border-slate-200/80 shadow-xs rounded-xl p-6 space-y-4 text-sm"
         >
-          <h2 className="font-display text-base font-bold text-[#111C16]">
-            Business Profile & Alert Thresholds
+          <h2 className="font-display text-base font-bold text-slate-900">
+            Business Profile &amp; Alert Thresholds
           </h2>
 
           {savedMsg && (
@@ -180,7 +180,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
             <div>
@@ -189,7 +189,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 required
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
           </div>
@@ -199,11 +199,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <input
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-emerald-950/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200/80">
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">
                 Critical Expiry Alert (days)
@@ -214,7 +214,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max="30"
                 value={criticalDays}
                 onChange={(e) => setCriticalDays(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
             <div>
@@ -227,7 +227,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max="90"
                 value={warningDays}
                 onChange={(e) => setWarningDays(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
             <div>
@@ -240,7 +240,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max="180"
                 value={slowDays}
                 onChange={(e) => setSlowDays(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
             <div>
@@ -253,7 +253,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max="365"
                 value={excessDays}
                 onChange={(e) => setExcessDays(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
             <div>
@@ -266,7 +266,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max="95"
                 value={minMargin}
                 onChange={(e) => setMinMargin(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
             </div>
           </div>
@@ -275,7 +275,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] shadow-xs disabled:opacity-50 transition-colors"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Save Configuration'}
@@ -286,11 +286,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* Right: Multi-Shop, Cloud Auth & Integration Status */}
         <div className="lg:col-span-5 space-y-5">
           {/* Multi-Shop Locations Card */}
-          <div className="bg-white border border-emerald-950/10 rounded-xl p-5 space-y-3.5">
+          <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Store className="w-4 h-4 text-[#14532D]" />
-                <h2 className="font-display text-base font-bold text-[#111C16]">
+                <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+                  <Store className="w-4 h-4" />
+                </div>
+                <h2 className="font-display text-base font-bold text-slate-900">
                   Multi-Shop Locations
                 </h2>
               </div>
@@ -305,7 +307,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </p>
 
             {shopActionError && (
-              <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+              <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
                 {shopActionError}
               </div>
             )}
@@ -315,26 +317,26 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             )}
 
-            <div className="divide-y divide-emerald-950/10 border border-emerald-950/10 rounded-lg overflow-hidden">
+            <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-lg overflow-hidden">
               {shops.map((shop) => {
                 const isActive = shop.id === snapshot.business.id;
                 return (
                   <div
                     key={shop.id}
                     className={`px-3.5 py-2.5 flex items-center justify-between gap-3 ${
-                      isActive ? 'bg-[#F6FAF7]' : 'bg-white'
+                      isActive ? 'bg-emerald-50/50' : 'bg-white'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#111C16] truncate">{shop.name}</p>
+                      <p className="text-xs font-bold text-slate-900 truncate">{shop.name}</p>
                       <p className="text-[11px] text-slate-500 font-mono-num truncate">
                         {shop.currency} · {shop.isDemo ? 'Demo' : 'Live'}
                         {shop.tagline ? ` · ${shop.tagline}` : ''}
                       </p>
                     </div>
                     {isActive ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] shrink-0">
-                        <Check className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#064E3B] shrink-0">
+                        <Check className="w-3.5 h-3.5 text-[#059669]" />
                         Active
                       </span>
                     ) : (
@@ -342,7 +344,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         type="button"
                         disabled={shopActionLoading}
                         onClick={() => handleSwitchShopClick(shop.id)}
-                        className="px-2.5 py-1 text-xs font-medium text-[#14532D] border border-emerald-950/20 rounded-md hover:bg-emerald-50 disabled:opacity-50 shrink-0"
+                        className="px-2.5 py-1 text-xs font-medium text-[#064E3B] border border-slate-200 rounded-md hover:bg-emerald-50 hover:border-emerald-200 disabled:opacity-50 shrink-0 transition-colors"
                       >
                         Switch
                       </button>
@@ -354,44 +356,44 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
             <form
               onSubmit={handleCreateShopSubmit}
-              className="pt-3 border-t border-emerald-950/10 space-y-2.5 text-xs"
+              className="pt-3 border-t border-slate-200/80 space-y-2.5 text-xs"
             >
-              <p className="font-semibold text-[#111C16]">Create New Shop Location</p>
+              <p className="font-semibold text-slate-900">Create New Shop Location</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input
                   required
                   value={newShopName}
                   onChange={(e) => setNewShopName(e.target.value)}
                   placeholder="Branch name (e.g. Koramangala Store)"
-                  className="sm:col-span-2 px-3 py-2 border border-emerald-950/15 rounded-lg"
+                  className="sm:col-span-2 px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B]"
                 />
                 <input
                   required
                   value={newShopCurrency}
                   onChange={(e) => setNewShopCurrency(e.target.value)}
                   placeholder="₹"
-                  className="px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                  className="px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B]"
                 />
               </div>
               <input
                 value={newShopTagline}
                 onChange={(e) => setNewShopTagline(e.target.value)}
                 placeholder="Branch tagline or address note (optional)"
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B]"
               />
               <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={newShopSeedDemo}
                   onChange={(e) => setNewShopSeedDemo(e.target.checked)}
-                  className="rounded border-emerald-950/25 accent-[#14532D]"
+                  className="rounded border-slate-300 accent-[#064E3B]"
                 />
                 Seed starter sample catalog &amp; suppliers for this location
               </label>
               <button
                 type="submit"
                 disabled={shopActionLoading}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] disabled:opacity-50 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {shopActionLoading ? 'Creating Shop...' : 'Add Shop Location'}
@@ -399,18 +401,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </form>
           </div>
 
-          <div className="bg-white border border-emerald-950/10 rounded-xl p-5 space-y-3">
+          <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <Cloud className="w-4 h-4 text-[#14532D]" />
-              <h2 className="font-display text-base font-bold text-[#111C16]">
-                Database & Account Isolation
+              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+                <Cloud className="w-4 h-4" />
+              </div>
+              <h2 className="font-display text-base font-bold text-slate-900">
+                Database &amp; Account Isolation
               </h2>
             </div>
 
             <div className="text-xs space-y-1.5 text-slate-600">
               <p>
                 Mode:{' '}
-                <strong className="text-[#111C16]">
+                <strong className="text-slate-900">
                   {isCloudMode ? 'Cloud Firestore (Authenticated)' : 'Demo Mode (Browser Persistence)'}
                 </strong>
               </p>
@@ -422,7 +426,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
               <p>
                 Gemini AI Backend:{' '}
-                <strong className={geminiHealthy ? 'text-emerald-800' : 'text-amber-700'}>
+                <strong className={geminiHealthy ? 'text-emerald-700' : 'text-amber-700'}>
                   {geminiHealthy === null
                     ? 'Checking...'
                     : geminiHealthy
@@ -432,7 +436,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
               <p>
                 Email Alert Webhook:{' '}
-                <strong className={emailHealthy ? 'text-emerald-800' : 'text-amber-700'}>
+                <strong className={emailHealthy ? 'text-emerald-700' : 'text-amber-700'}>
                   {emailHealthy === null
                     ? 'Checking...'
                     : emailHealthy
@@ -447,7 +451,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   Sign Out ({user.email})
@@ -456,7 +460,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   Sign in with Google for Cloud Sync
@@ -465,7 +469,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <button
                 type="button"
                 onClick={onResetDemo}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-emerald-950/15 rounded-lg hover:bg-emerald-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Demo Data
@@ -473,8 +477,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-emerald-950/10 rounded-xl p-5 space-y-2.5">
-            <h2 className="font-display text-base font-bold text-[#111C16]">
+          <div className="bg-white border border-slate-200/80 shadow-xs rounded-xl p-5 space-y-2.5">
+            <h2 className="font-display text-base font-bold text-slate-900">
               Live Feature Walkthrough
             </h2>
             <ol className="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">

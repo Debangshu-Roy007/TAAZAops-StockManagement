@@ -171,12 +171,14 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
     .map((p) => ({ name: p.name.split(' ').slice(0, 2).join(' '), code: p.barcode! }));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35">
-      <div className="bg-white rounded-xl border border-emerald-950/15 max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-xl">
-        <div className="px-5 py-4 border-b border-emerald-950/10 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+      <div className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ScanBarcode className="w-4 h-4 text-[#14532D]" />
-            <h2 className="font-display text-base font-bold text-[#111C16]">
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+              <ScanBarcode className="w-4 h-4" />
+            </div>
+            <h2 className="font-display text-base font-bold text-slate-900">
               {mode === 'sales' ? 'Scan Barcode to Add to Bill' : 'Barcode Scanner & Catalog Lookup'}
             </h2>
           </div>
@@ -184,7 +186,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close scanner"
-            className="p-1 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100"
+            className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -192,23 +194,23 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
         <div className="p-5 space-y-4">
           {/* Camera Preview Area */}
-          <div className="rounded-xl border border-emerald-950/15 bg-[#F6FAF7] overflow-hidden">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
             {cameraActive ? (
               <div className="relative">
                 <video
                   ref={videoRef}
                   muted
                   playsInline
-                  className="w-full h-56 object-cover bg-black"
+                  className="w-full h-56 object-cover bg-slate-950"
                 />
-                <div className="p-3 flex items-center justify-between bg-white border-t border-emerald-950/10 text-xs">
-                  <span className="text-emerald-800 font-medium">
+                <div className="p-3 flex items-center justify-between bg-white border-t border-slate-200 text-xs">
+                  <span className="text-emerald-700 font-medium">
                     Point camera steady at EAN/UPC/Code-128 barcode...
                   </span>
                   <button
                     type="button"
                     onClick={stopCamera}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-red-700 border border-red-200 rounded-md hover:bg-red-50"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-rose-700 border border-rose-200 rounded-md hover:bg-rose-50 transition-colors"
                   >
                     <CameraOff className="w-3.5 h-3.5" />
                     Stop Camera
@@ -217,9 +219,9 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               </div>
             ) : (
               <div className="p-5 text-center space-y-2.5">
-                <Camera className="w-7 h-7 text-[#14532D] mx-auto" />
+                <Camera className="w-7 h-7 text-[#064E3B] mx-auto" />
                 <div>
-                  <p className="text-xs font-semibold text-[#111C16]">
+                  <p className="text-xs font-semibold text-slate-900">
                     Device Camera Barcode Detection
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -231,7 +233,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 <button
                   type="button"
                   onClick={startCameraScan}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors shadow-xs"
                 >
                   <Camera className="w-3.5 h-3.5" />
                   Start Camera Scan
@@ -258,11 +260,11 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
                 placeholder="Enter EAN-13, UPC, or SKU (e.g. 8901425001011)"
-                className="flex-1 px-3 py-2 text-sm bg-white border border-emerald-950/15 rounded-lg font-mono-num focus:outline-none focus:border-[#14532D]"
+                className="flex-1 px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               />
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold text-[#14532D] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 whitespace-nowrap"
+                className="px-4 py-2 text-xs font-semibold text-[#064E3B] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 whitespace-nowrap transition-colors"
               >
                 Lookup Code
               </button>
@@ -278,7 +280,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                       setManualCode(sample.code);
                       setScannedCode(sample.code);
                     }}
-                    className="px-2 py-0.5 font-mono-num text-[#14532D] bg-[#F6FAF7] border border-emerald-950/10 rounded hover:bg-emerald-50"
+                    className="px-2 py-0.5 font-mono-num text-[#064E3B] bg-slate-50 border border-slate-200 rounded hover:bg-emerald-50 hover:border-emerald-200 transition-colors"
                   >
                     {sample.name} ({sample.code})
                   </button>
@@ -289,16 +291,16 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
           {/* Lookup Result Panel */}
           {activeQuery && (
-            <div className="pt-3 border-t border-emerald-950/10">
+            <div className="pt-3 border-t border-slate-200">
               {matchedProduct ? (
                 <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
+                      <p className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Matched Existing Product
                       </p>
-                      <h3 className="mt-1 font-display text-base font-bold text-[#111C16]">
+                      <h3 className="mt-1 font-display text-base font-bold text-slate-900">
                         {matchedProduct.name}
                       </h3>
                       <p className="text-xs font-mono-num text-slate-600 mt-0.5">
@@ -306,7 +308,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                       </p>
                     </div>
                     <div className="text-right font-mono-num">
-                      <p className="text-sm font-bold text-[#14532D]">
+                      <p className="text-sm font-bold text-[#064E3B]">
                         {currency}{matchedProduct.sellingPrice}
                       </p>
                       <p className="text-xs text-slate-600">
@@ -323,7 +325,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                         value={saleQty}
                         onChange={(e) => setSaleQty(e.target.value)}
                         aria-label="Sale quantity"
-                        className="w-20 px-2.5 py-1.5 text-sm bg-white border border-emerald-950/15 rounded-lg font-mono-num"
+                        className="w-20 px-2.5 py-1.5 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B]"
                       />
                       <button
                         type="button"
@@ -332,7 +334,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                           onSelectForSale(matchedProduct, qty);
                           onClose();
                         }}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors"
                       >
                         <ShoppingCart className="w-3.5 h-3.5" />
                         Add {saleQty || 1} {matchedProduct.unit} to Bill
@@ -349,7 +351,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                             onAddBatchForProduct(matchedProduct);
                             onClose();
                           }}
-                          className="px-3.5 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534]"
+                          className="px-3.5 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors"
                         >
                           + Add Restock Batch
                         </button>
@@ -361,7 +363,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                             onEditProduct(matchedProduct);
                             onClose();
                           }}
-                          className="px-3.5 py-2 text-xs font-medium text-[#14532D] bg-white border border-emerald-950/15 rounded-lg hover:bg-emerald-50"
+                          className="px-3.5 py-2 text-xs font-medium text-[#064E3B] bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 transition-colors"
                         >
                           Review / Edit Product Details
                         </button>
@@ -373,7 +375,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
                   <div>
                     <p className="text-xs font-semibold text-amber-800">Unrecognized Barcode</p>
-                    <p className="text-sm font-bold font-mono-num text-[#111C16] mt-0.5">
+                    <p className="text-sm font-bold font-mono-num text-slate-900 mt-0.5">
                       {activeQuery}
                     </p>
                     <p className="text-xs text-slate-600 mt-1">
@@ -387,10 +389,10 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                         onCreateNewFromBarcode(activeQuery);
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534]"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors"
                     >
                       <PackagePlus className="w-3.5 h-3.5" />
-                      Review & Create New Product
+                      Review &amp; Create New Product
                     </button>
                   )}
                 </div>

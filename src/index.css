@@ -5,18 +5,19 @@
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    --bg-canvas: #f6faf7;
-    --accent-forest: #14532d;
-    --accent-emerald: #16a34a;
-    --accent-lime: #84cc16;
-    --accent-lime-soft: #ecfccb;
+    --bg-canvas: #f8fafc;
+    --ink-primary: #0f172a;
+    --accent-forest: #064e3b;
+    --accent-emerald: #059669;
+    --accent-mint: #10b981;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
-    color: #111c16;
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {

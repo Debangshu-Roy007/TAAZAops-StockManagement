@@ -250,23 +250,23 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[#111C16]">
-          Sales & FEFO Checkout
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          Sales &amp; FEFO Checkout
         </h1>
-        <p className="mt-0.5 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-500">
           Record customer transactions with automatic First Expired, First Out batch deduction and gross profit tracking.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: POS Entry */}
-        <div className="lg:col-span-5 bg-white border border-emerald-950/10 rounded-xl p-5 space-y-4">
+        <div className="lg:col-span-5 bg-white border border-slate-200/80 shadow-xs rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-bold text-[#111C16]">New Sale Entry</h2>
+            <h2 className="font-display text-base font-bold text-slate-900">New Sale Entry</h2>
             <button
               type="button"
               onClick={() => setScannerOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#14532D] bg-[#F6FAF7] border border-emerald-950/15 rounded-lg hover:bg-emerald-50 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#064E3B] bg-slate-50 border border-slate-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-200 transition-colors whitespace-nowrap"
             >
               <ScanBarcode className="w-3.5 h-3.5" />
               Scan Barcode
@@ -274,7 +274,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
+            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
               {error}
             </div>
           )}
@@ -290,7 +290,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
               <select
                 value={selectedProdId}
                 onChange={(e) => setSelectedProdId(e.target.value)}
-                className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg bg-white text-sm"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white text-sm text-slate-900 focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
               >
                 {snapshot.products.map((p) => {
                   const safe = sellableStockByProduct.get(p.id) ?? 0;
@@ -311,7 +311,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                   min="1"
                   value={qtyInput}
                   onChange={(e) => setQtyInput(e.target.value)}
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                 />
               </div>
               <div>
@@ -324,7 +324,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                   step="0.5"
                   value={discountInput}
                   onChange={(e) => setDiscountInput(e.target.value)}
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg font-mono-num"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                 />
               </div>
             </div>
@@ -332,7 +332,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
             <button
               type="button"
               onClick={handleAddLine}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#14532D] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#064E3B] bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Item to Bill
@@ -341,7 +341,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
             {approvedCombos.length > 0 && (
               <div className="pt-2 space-y-1.5">
                 <p className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#14532D]" />
+                  <Sparkles className="w-3 h-3 text-[#059669]" />
                   Quick Add Approved Combo Offer
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -350,7 +350,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                       key={combo.id}
                       type="button"
                       onClick={() => handleAddApprovedCombo(combo)}
-                      className="px-2.5 py-1.5 text-xs font-medium text-[#14532D] bg-[#F6FAF7] border border-emerald-950/15 rounded-lg hover:bg-emerald-50 transition-colors text-left"
+                      className="px-2.5 py-1.5 text-xs font-medium text-[#064E3B] bg-slate-50 border border-slate-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-200 transition-colors text-left"
                     >
                       + {combo.name} ({currency}{combo.comboPrice})
                     </button>
@@ -361,36 +361,36 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
           </div>
 
           {/* Cart & FEFO Preview */}
-          <div className="pt-4 border-t border-emerald-950/10 space-y-3">
+          <div className="pt-4 border-t border-slate-200/80 space-y-3">
             <h3 className="text-xs font-semibold text-slate-600 uppercase tracking-wide">
-              Active Bill & FEFO Batch Plan
+              Active Bill &amp; FEFO Batch Plan
             </h3>
             {cart.length === 0 ? (
               <p className="text-xs text-slate-500 py-3">
                 No items added yet. Select a product above to preview FEFO batch deduction.
               </p>
             ) : (
-              <div className="divide-y divide-emerald-950/10 border border-emerald-950/10 rounded-lg">
+              <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-lg">
                 {cart.map((line, idx) => {
                   const fefo = preview.fefoLines[idx];
                   return (
                     <div key={line.productId} className="p-3 flex items-start justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#111C16]">
+                        <p className="font-semibold text-slate-900">
                           {fefo?.productName} × {line.quantity} {fefo?.unit}
                         </p>
-                        <p className={`mt-0.5 font-mono-num ${fefo?.error ? 'text-red-700' : 'text-emerald-800'}`}>
+                        <p className={`mt-0.5 font-mono-num ${fefo?.error ? 'text-rose-700' : 'text-emerald-700'}`}>
                           FEFO: {fefo?.batchesText}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="font-mono-num font-semibold text-[#111C16]">
+                        <span className="font-mono-num font-semibold text-slate-900">
                           {currency}{fefo?.lineTotal.toFixed(0)}
                         </span>
                         <button
                           type="button"
                           onClick={() => setCart((prev) => prev.filter((_, i) => i !== idx))}
-                          className="p-1 text-slate-400 hover:text-red-600"
+                          className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -407,7 +407,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg bg-white"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white text-slate-900 focus:outline-none focus:border-[#064E3B]"
                 >
                   <option value="upi">UPI</option>
                   <option value="cash">Cash</option>
@@ -421,12 +421,12 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Counter note"
-                  className="w-full px-3 py-2 border border-emerald-950/15 rounded-lg"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#064E3B]"
                 />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-1.5 text-xs font-mono-num">
+            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs font-mono-num">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
                 <span>{currency}{preview.subtotal.toFixed(2)}</span>
@@ -435,11 +435,11 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                 <span>Discount</span>
                 <span>-{currency}{preview.totalDiscount.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-[#111C16] pt-1 border-t border-emerald-950/10">
+              <div className="flex justify-between text-sm font-bold text-slate-900 pt-1.5 border-t border-slate-200/80">
                 <span>Total Revenue</span>
                 <span>{currency}{preview.totalRevenue.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-emerald-800 font-semibold">
+              <div className="flex justify-between text-emerald-700 font-semibold">
                 <span>Estimated Gross Profit ({preview.grossMarginPct.toFixed(1)}%)</span>
                 <span>{currency}{preview.grossProfit.toFixed(2)}</span>
               </div>
@@ -449,7 +449,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
               type="button"
               disabled={submitting || cart.length === 0}
               onClick={handleCompleteSale}
-              className="w-full py-2.5 px-4 text-xs font-semibold text-white bg-[#14532D] rounded-lg hover:bg-[#166534] transition-colors disabled:opacity-50"
+              className="w-full py-2.5 px-4 text-xs font-semibold text-white bg-[#064E3B] rounded-lg hover:bg-[#065F46] transition-colors shadow-xs disabled:opacity-50"
             >
               {submitting ? 'Recording Transaction...' : 'Save Sale & Deduct FEFO Stock'}
             </button>
@@ -457,11 +457,13 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
         </div>
 
         {/* Right: Sales History */}
-        <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-xl p-5">
+        <div className="lg:col-span-7 bg-white border border-slate-200/80 shadow-xs rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-[#14532D]" />
-              <h2 className="font-display text-base font-bold text-[#111C16]">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#064E3B] flex items-center justify-center">
+                <Receipt className="w-4 h-4" />
+              </div>
+              <h2 className="font-display text-base font-bold text-slate-900">
                 Sales History ({snapshot.sales.length})
               </h2>
             </div>
@@ -472,7 +474,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
               No sales recorded yet. Use the form on the left to record your first FEFO sale.
             </p>
           ) : (
-            <div className="divide-y divide-emerald-950/10">
+            <div className="divide-y divide-slate-100">
               {snapshot.sales.map((sale) => {
                 const isExpanded = expandedSaleId === sale.id;
                 const items = snapshot.saleItems.filter((si) => si.saleId === sale.id);
@@ -481,10 +483,10 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                     <button
                       type="button"
                       onClick={() => setExpandedSaleId(isExpanded ? null : sale.id)}
-                      className="w-full flex items-center justify-between gap-4 text-left"
+                      className="w-full flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 p-2 -mx-2 rounded-lg transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#111C16] font-mono-num">
+                        <p className="text-sm font-semibold text-slate-900 font-mono-num">
                           {sale.invoiceNumber} · {sale.paymentMethod.toUpperCase()}
                         </p>
                         <p className="text-xs text-slate-500">
@@ -493,10 +495,10 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right font-mono-num">
-                          <p className="text-sm font-semibold text-[#111C16]">
+                          <p className="text-sm font-semibold text-slate-900">
                             {currency}{sale.totalRevenue.toFixed(0)}
                           </p>
-                          <p className="text-xs text-emerald-800">
+                          <p className="text-xs text-emerald-700 font-medium">
                             GP {currency}{sale.grossProfit.toFixed(0)} ({sale.grossMarginPct}%)
                           </p>
                         </div>
@@ -508,7 +510,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                       </div>
                     </button>
                     {isExpanded && (
-                      <div className="mt-3 p-3 rounded-lg bg-[#F6FAF7] border border-emerald-950/10 space-y-1.5 text-xs">
+                      <div className="mt-2 p-3 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
                         {items.map((item) => (
                           <div key={item.id} className="flex items-center justify-between gap-2">
                             <span className="text-slate-700">
@@ -517,7 +519,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ snapshot, onRecordSale }) 
                                 (Batch {item.batchNumber})
                               </span>
                             </span>
-                            <span className="font-mono-num font-medium text-[#111C16]">
+                            <span className="font-mono-num font-medium text-slate-900">
                               {currency}{item.lineTotal.toFixed(0)}
                             </span>
                           </div>
